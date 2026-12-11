@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>YWGP ホーム</title>
+<meta name="theme-color" content="#F5F7F6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="YWGP">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-192.png">
+<style>@font-face{font-family:'YPoppins';src:url('img/dmsans.ttf') format('truetype');font-weight:100 900;font-display:swap}.sf,.t-serif,.o-serif{font-weight:400 !important}</style><style>@keyframes kTw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.85;transform:scale(1)}}.kr{animation:kTw 3.6s ease-in-out infinite;pointer-events:none}.kr.w{filter:drop-shadow(0 0 1.5px rgba(90,110,200,.6))}@keyframes kSh{0%,62%{transform:translateX(-120%)}86%,100%{transform:translateX(330%)}}.yk.on{position:relative;overflow:hidden}.yk.on::after{content:"";position:absolute;top:0;left:0;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.26) 50%,rgba(255,255,255,0) 100%);animation:kSh 6s ease-in-out infinite;pointer-events:none}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=Cormorant+Garamond:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2B6CA3}a:hover{color:#1F527F}
+button{font-family:inherit}
+@keyframes yOut{0%,93%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes ySky{0%,60%{opacity:1}74%,100%{opacity:0}}
+@keyframes yGlobeIn{0%{opacity:0;transform:scale(.86) translateY(24px)}20%{opacity:1;transform:scale(1) translateY(0)}38%{transform:scale(1.03)}66%{opacity:1;transform:scale(17)}72%,100%{opacity:0;transform:scale(20)}}
+@keyframes yTrail{0%,8%{stroke-dashoffset:340;opacity:1}32%{stroke-dashoffset:0;opacity:1}46%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes yHead{0%,8%{offset-distance:0%;opacity:0}11%{opacity:1}32%{offset-distance:100%;opacity:1}40%,100%{offset-distance:100%;opacity:0}}
+@keyframes yFlare{0%,30%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0deg)}36%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(20deg)}48%{opacity:.85;transform:translate(-50%,-50%) scale(1) rotate(35deg)}60%,100%{opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(45deg)}}
+@keyframes yChip{0%,32%{opacity:0;transform:translate(-50%,12px)}40%,56%{opacity:1;transform:translate(-50%,0)}64%,100%{opacity:0;transform:translate(-50%,-6px)}}
+@keyframes yTw{0%,100%{opacity:.12}50%{opacity:1}}
+@keyframes yOrbA{0%{transform:translate(0,0)}100%{transform:translate(40px,-30px)}}
+@keyframes yOrbB{0%{transform:translate(0,0)}100%{transform:translate(-30px,40px)}}
+@keyframes yShoot{0%,100%{opacity:0;transform:translate(0,0) rotate(-28deg)}4%{opacity:1}14%{opacity:0;transform:translate(-180px,96px) rotate(-28deg)}}
+@keyframes yCIn{0%,27%{opacity:0;transform:translate(0,160px) scale(.9)}37%,100%{opacity:1;transform:translate(0,0) scale(1.06)}}
+@keyframes yCPart{0%{opacity:1;transform:translate(0,0) scale(1)}35%{opacity:.8;transform:translate(calc(var(--dx)*.3),-10px) scale(1.12)}100%{opacity:0;transform:translate(var(--dx),-36px) scale(1.4)}}
+@keyframes yLogo{0%,37%{opacity:0;transform:translate(-50%,-50%) scale(.94);filter:blur(6px)}44%,67%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}76%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.04);filter:blur(4px)}}
+@keyframes yShine{0%,42%{transform:translateX(-140%)}54%,100%{transform:translateX(140%)}}
+@keyframes yLandIn{0%{transform:scale(1.6);filter:blur(4px) brightness(1.15)}100%{transform:scale(1);filter:blur(0) brightness(1)}}
+.y-intro{animation:yOut 9.6s ease forwards}
+.y-sky{animation:ySky 6.2s linear forwards}
+.y-globe{transform-origin:198px 379px;animation:yGlobeIn 6.2s cubic-bezier(.55,0,.75,.35) forwards}
+.y-trail{stroke-dasharray:340;animation:yTrail 6.2s cubic-bezier(.3,.1,.3,1) forwards}
+.y-head{offset-path:path("M -40 520 C 30 470 110 420 198 379");offset-rotate:auto;animation:yHead 6.2s cubic-bezier(.3,.1,.3,1) forwards}
+.y-flare{animation:yFlare 6.2s ease forwards}
+.y-chip{animation:yChip 6.2s cubic-bezier(.2,.8,.2,1) forwards}
+.y-tw{animation:yTw 2.4s ease-in-out infinite}
+.y-orbA{animation:yOrbA 6s ease-in-out infinite alternate}.y-orbB{animation:yOrbB 7s ease-in-out infinite alternate}
+.y-shoot{animation:yShoot 6.2s linear forwards}
+.y-ci{animation:yCIn 9.6s cubic-bezier(.3,.6,.3,1) forwards}
+.y-cp{animation:yCPart 2.8s ease-in-out both}
+.y-logo{animation:yLogo 9.6s cubic-bezier(.2,.7,.2,1) forwards}
+.y-shine{animation:yShine 9.6s ease-in-out forwards}
+.y-land{animation:yLandIn 3.2s cubic-bezier(.2,.7,.2,1) 5.3s both}
+.y-skip{pointer-events:auto}
+@media (prefers-reduced-motion: reduce){.y-intro{display:none}.y-land{animation:none}}
+@keyframes yHP{0%,100%{transform:scale(1);box-shadow:0 6px 18px rgba(11,26,58,0.30),0 0 0 0 rgba(214,72,46,0.45)}50%{transform:scale(1.05);box-shadow:0 6px 18px rgba(11,26,58,0.30),0 0 0 8px rgba(214,72,46,0)}}.y-hp{animation:yHP 1.8s ease-in-out infinite}
+@keyframes yLd{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}.y-ld{animation:yLd 1.4s ease-in-out infinite}
+a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,button:active{scale:.96;filter:brightness(.96)}
+.yk{display:flex;flex-direction:column;justify-content:space-between;flex-shrink:0;width:132px;height:82px;padding:8px 12px;box-sizing:border-box;border-radius:14px;text-decoration:none;scroll-snap-align:start;background:#FFFFFF;color:#0B1A3A;border:1px solid #E2E6F0;box-shadow:0 4px 12px rgba(11,26,58,0.06);transition:opacity .3s}.yk-l{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#5A6680}.yk-d{width:8px;height:8px;border-radius:50%;flex-shrink:0}.yk-b{font-size:27px;font-weight:900;line-height:1;white-space:nowrap}.yk-b.t{font-size:22px}.yk-s{font-size:11px;font-weight:700;color:#5A6680}.yk.on{background:linear-gradient(135deg,#5F86E3 0%,#2F5BC6 100%);color:#FFFFFF;border-color:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.35),0 6px 14px rgba(40,70,160,0.22)}.yk.on .yk-l{color:#FFFFFF}.yk.on .yk-s{color:#DCE4F5}.yk.end{opacity:.5}.yk-r{color:#D6482E}.yk.on .yk-r{color:#FF9C88}
+.sf{font-family:'YPoppins','Poppins',sans-serif}
+</style>
+
+<style>html,body{margin:0;height:100%;background:#F5F7F6;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}#app{position:absolute;left:0;top:0}</style>
+</head><body>
+<div id="app"></div>
+<template id="dc-template">
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: linear-gradient(180deg,#EEF3FF 0%,#D9E3FA 100%); font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif; color: #0F2350; display: flex; flex-direction: column; overflow: hidden; position: relative">
+
+  <div style="position: relative; width: 390px; height: 600px; flex-shrink: 0; overflow: hidden; background: #DCE3E6">
+    <img src="img/map-main-a.jpg" alt="上士別試乗コースの全体マップ" style="display: block; width: 390px; height: 600px; object-fit: cover">
+    <div style="position: absolute; right: 14px; top: 12px; pointer-events: none"><div class="y-hp" style="display: flex; align-items: center; gap: 6px; padding: 8px 14px 8px 11px; border-radius: 999px; background: #FFFFFF; color: #0F2350; font-size: 14px; font-weight: 700; border: 2px solid #EF7B6B; box-shadow: 0 6px 18px rgba(11,26,58,0.30)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F2350" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"></path><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"></path><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.5L4 15a1.5 1.5 0 0 1 2.4-1.8L9 15"></path></svg><span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #EF7B6B; color: #FFFFFF; font-size: 13px; font-weight: 900; box-shadow: 0 1px 3px rgba(11,26,58,0.3)">1</span><span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #2AA39F; color: #FFFFFF; font-size: 13px; font-weight: 900; box-shadow: 0 1px 3px rgba(11,26,58,0.3)">2</span><span>をタップで詳細</span></div></div>
+
+    <div style="position: absolute; left: 16px; bottom: 24px; display: flex; align-items: center; gap: 6px; padding: 8px 14px 8px 10px; border-radius: 999px; background: rgba(255,255,255,0.92); box-shadow: 0 4px 14px rgba(11,26,58,0.18); font-size: 13px; font-weight: 700">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><path d="M12 22s-7-6.4-7-12.2a7 7 0 0 1 14 0C19 15.6 12 22 12 22z" fill="#D6482E"></path><circle cx="12" cy="9.6" r="2.6" fill="#FFFFFF"></circle></svg>上士別町　山本組砕石工業
+    </div>
+
+    <button aria-label="25R 定常円" style="position: absolute; left: 101px; top: 64px; transform: translate(-50%,-50%); height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: #FFFFFF; box-shadow: 0 0 0 5px rgba(255,255,255,0.45), 0 4px 10px rgba(11,26,58,0.25); font-size: 13px; font-weight: 700; color: #0F2350">25R</button>
+
+    
+
+    <div style="position: absolute; left: 4px; top: 84px; display: flex; flex-direction: column; align-items: flex-start">
+      <div style="display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: linear-gradient(135deg,#3D68D2 0%,#2A4FB0 100%); box-shadow: 0 0 0 4px rgba(255,255,255,0.45), 0 4px 10px rgba(11,26,58,0.25)">
+        <button aria-label="ゲストハウス" style="width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg></button>
+        <a href="Food.dc.html" aria-label="フード(ゲストハウス)" style="width: 28px; height: 28px; border-radius: 50%; background: #D9A23C; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10"></path><path d="M17 21V3c-2 1-3 4-3 7v3h3"></path></svg></a>
+        <button aria-label="トイレ" style="width: 28px; height: 28px; border: 0; border-radius: 50%; background: #FFFFFF; font-size: 10px; font-weight: 700; color: #2A4FB0; display: flex; align-items: center; justify-content: center">WC</button>
+      </div>
+      <div style="margin-left: 30px; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 8px solid #2A4FB0"></div>
+    </div>
+
+    <button aria-label="集合・スタート" style="position: absolute; left: 34px; top: 200px; transform: translate(-50%,-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 2px #2F5BC6, 0 0 0 7px rgba(255,255,255,0.5), 0 4px 10px rgba(11,26,58,0.25); display: flex; align-items: center; justify-content: center">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="fq"><path d="M6.5 3L22 9.5L6.5 16Z"></path></clipPath></defs><path d="M6.5 3L22 9.5L6.5 16Z" fill="#FFFFFF"></path><g clip-path="url(#fq)" fill="#0F2350"><rect x="6.5" y="3.0" width="3.25" height="3.25"></rect><rect x="6.5" y="9.5" width="3.25" height="3.25"></rect><rect x="9.75" y="6.25" width="3.25" height="3.25"></rect><rect x="9.75" y="12.75" width="3.25" height="3.25"></rect><rect x="13.0" y="3.0" width="3.25" height="3.25"></rect><rect x="13.0" y="9.5" width="3.25" height="3.25"></rect><rect x="16.25" y="6.25" width="3.25" height="3.25"></rect><rect x="16.25" y="12.75" width="3.25" height="3.25"></rect><rect x="19.5" y="3.0" width="3.25" height="3.25"></rect><rect x="19.5" y="9.5" width="3.25" height="3.25"></rect></g><path d="M6.5 3L22 9.5L6.5 16Z" fill="none" stroke="#0F2350" stroke-width="1.1" stroke-linejoin="round"></path><line x1="5.6" y1="2.5" x2="5.6" y2="21.5" stroke="#0F2350" stroke-width="2" stroke-linecap="round"></line></svg>
+    </button>
+
+    <a href="Course1.dc.html" aria-label="第1コースの詳細" style="position: absolute; left: 262px; top: 246px; transform: translate(-50%,-50%); width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 8px rgba(255,255,255,0.45), 0 4px 12px rgba(11,26,58,0.28); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 26px; font-weight: 900; color: #EF7B6B">1</a>
+
+    <div style="position: absolute; left: 262px; top: 281px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center">
+      <div style="width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 9px solid #FFFFFF"></div>
+      <a href="Course1.dc.html" style="display: block; text-decoration: none; color: #0F2350; min-width: 92px; padding: 8px 12px 10px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; box-shadow: 0 6px 16px rgba(11,26,58,0.25); text-align: center">
+        <div style="font-size: 11px; font-weight: 700; color: #5A6680">第1コース</div>
+        <div style="font-size: 28px; font-weight: 900; line-height: 1.1; letter-spacing: 0.02em">9:10</div>
+        <div style="font-size: 12px; font-weight: 500">開始</div>
+      </a>
+    </div>
+
+    <div style="position: absolute; left: 96px; top: 354px; display: flex; align-items: flex-start">
+      <div style="margin-top: 30px; width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-right: 9px solid #FFFFFF"></div>
+      <a href="Course2.dc.html" style="display: block; text-decoration: none; color: #0F2350; min-width: 92px; padding: 8px 12px 10px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; box-shadow: 0 6px 16px rgba(11,26,58,0.25); text-align: center">
+        <div style="font-size: 11px; font-weight: 700; color: #5A6680">第2コース</div>
+        <div style="font-size: 28px; font-weight: 900; line-height: 1.1; letter-spacing: 0.02em">10:50</div>
+        <div style="font-size: 12px; font-weight: 500">開始</div>
+      </a>
+    </div>
+
+    <a href="Course2.dc.html" aria-label="第2コースの詳細" style="position: absolute; left: 56px; top: 392px; transform: translate(-50%,-50%); width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 8px rgba(255,255,255,0.45), 0 4px 12px rgba(11,26,58,0.28); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 26px; font-weight: 900; color: #2AA39F">2</a>
+
+    <button aria-label="50R 定常円" style="position: absolute; left: 95px; top: 484px; transform: translate(-50%,-50%); height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: #FFFFFF; box-shadow: 0 0 0 5px rgba(255,255,255,0.45), 0 4px 10px rgba(11,26,58,0.25); font-size: 13px; font-weight: 700; color: #0F2350">50R</button>
+
+    <div style="position: absolute; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: linear-gradient(135deg,rgba(61,104,210,0.95) 0%,rgba(42,79,176,0.95) 100%); box-shadow: 0 6px 16px rgba(42,79,176,0.3)">
+      <button aria-label="一覧で見る" style="width: 52px; height: 44px; border: 0; border-radius: 999px; background: transparent; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg>
+      </button>
+      <button aria-label="絞り込み" style="width: 52px; height: 44px; border: 0; border-radius: 999px; background: transparent; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"></path></svg>
+      </button>
+    </div></div>
+
+  <nav aria-label="メインメニュー" style="height: 72px; flex-shrink: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: linear-gradient(180deg,#3D68D2 0%,#2A4FB0 100%);">
+<a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; color: #FFFFFF; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 3l9 7.5V21h-6v-6H9v6H3V10.5z"></path></svg><span>ホーム</span></a>
+<a href="Shijo.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; color: #B9CBF3; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B9CBF3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M12 14.5V21M9.6 11.2L3.4 9.6M14.4 11.2l6.2-1.6"></path></svg><span>試乗</span></a>
+<a href="Movie.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; color: #B9CBF3; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B9CBF3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h11a3 3 0 0 1 3 3v9"></path><rect x="3" y="7.5" width="15" height="13" rx="2.5"></rect><path d="M9 11.5v5l4-2.5z" fill="#B9CBF3"></path></svg><span>ギャラリー</span></a>
+<a href="Food.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; color: #B9CBF3; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B9CBF3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10"></path><path d="M17 21V3c-2 1-3 4-3 7v3h3"></path></svg><span>フード</span></a>
+<a href="Survey.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; color: #B9CBF3; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B9CBF3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"></path></svg><span>アンケート</span></a>
+<a href="Omiyage.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; color: #B9CBF3; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B9CBF3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z"></path><path d="M9 4v14M15 6v14"></path></svg><span>士別市</span></a>
+</nav>
+
+  <div style="flex: 1; min-height: 0; padding: 12px 0 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px">
+      <div style="display: flex; flex-direction: column; gap: 1px"><div style="position: relative"><div class="sf" style="font-size: 11px; font-weight: 700; letter-spacing: 0.24em; color: #B08A3E; display: inline-block">WELCOME</div><svg class="kr w" aria-hidden="true" width="9" height="9" viewBox="0 0 24 24" style="position: absolute; left: 92px; top: -6px; animation-delay: 0s"><path d="M12 0L12.9 11.1L24 12L12.9 12.9L12 24L11.1 12.9L0 12L11.1 11.1Z" fill="#FFFFFF"></path></svg><svg class="kr" aria-hidden="true" width="6" height="6" viewBox="0 0 24 24" style="position: absolute; left: 108px; top: 6px; animation-delay: 1.2s"><path d="M12 0L12.9 11.1L24 12L12.9 12.9L12 24L11.1 12.9L0 12L11.1 11.1Z" fill="#8B7FE3"></path></svg><svg class="kr w" aria-hidden="true" width="7" height="7" viewBox="0 0 24 24" style="position: absolute; left: 122px; top: -8px; animation-delay: 2.2s"><path d="M12 0L12.9 11.1L24 12L12.9 12.9L12 24L11.1 12.9L0 12L11.1 11.1Z" fill="#FFFFFF"></path></svg><svg class="kr w" aria-hidden="true" width="5" height="5" viewBox="0 0 24 24" style="position: absolute; left: 138px; top: 2px; animation-delay: 0.7s"><path d="M12 0L12.9 11.1L24 12L12.9 12.9L12 24L11.1 12.9L0 12L11.1 11.1Z" fill="#FFFFFF"></path></svg><svg class="kr" aria-hidden="true" width="8" height="8" viewBox="0 0 24 24" style="position: absolute; left: 152px; top: -6px; animation-delay: 1.8s"><path d="M12 0L12.9 11.1L24 12L12.9 12.9L12 24L11.1 12.9L0 12L11.1 11.1Z" fill="#8B7FE3"></path></svg><svg class="kr w" aria-hidden="true" width="6" height="6" viewBox="0 0 24 24" style="position: absolute; left: 168px; top: 6px; animation-delay: 2.8s"><path d="M12 0L12.9 11.1L24 12L12.9 12.9L12 24L11.1 12.9L0 12L11.1 11.1Z" fill="#FFFFFF"></path></svg><svg class="kr" aria-hidden="true" width="5" height="5" viewBox="0 0 24 24" style="position: absolute; left: 182px; top: -4px; animation-delay: 0.4s"><path d="M12 0L12.9 11.1L24 12L12.9 12.9L12 24L11.1 12.9L0 12L11.1 11.1Z" fill="#8B7FE3"></path></svg><svg class="kr w" aria-hidden="true" width="7" height="7" viewBox="0 0 24 24" style="position: absolute; left: 198px; top: 4px; animation-delay: 1.5s"><path d="M12 0L12.9 11.1L24 12L12.9 12.9L12 24L11.1 12.9L0 12L11.1 11.1Z" fill="#FFFFFF"></path></svg></div><div style="font-size: 19px; font-weight: 700; letter-spacing: 0.02em">{{who}}</div></div>
+      <a href="Ticket.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 11px; border-radius: 999px; background: linear-gradient(135deg,#3D68D2 0%,#2A4FB0 100%); color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(232,200,120,0.7)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E8C878" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"></path><path d="M9 6v12" stroke-dasharray="2 2"></path></svg>マイチケット</a>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px; margin-bottom: -2px">
+      <div style="font-size: 12px; font-weight: 700; color: #5A6680"><span ref="{{setClock}}">2/4(木) 9:05</span>　只今のご案内</div>
+    </div>
+    <div ref="{{setRow}}" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 20px 6px; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none">
+      <a href="Movie.dc.html" class="yk" data-k="live" data-s="8:00" data-e="8:30">
+        <div class="yk-l"><span class="yk-d" style="background: #D6482E"></span>ライブ配信</div>
+        <div class="yk-b">8:00<span style="font-size: 13px; font-weight: 700">〜</span></div>
+        <div class="yk-s">8:30まで</div>
+      </a>
+      <a href="Album.dc.html" class="yk" data-k="album" data-s="" data-e="">
+        <div class="yk-l"><span class="yk-d" style="background: #C9962B"></span>アルバム</div>
+        <div class="yk-b t">更新中</div>
+        <div class="yk-s">本日のお写真を見る</div>
+      </a>
+      <a href="Course1.dc.html" class="yk on" data-k="course" data-s="9:10" data-e="10:50">
+        <div class="yk-l"><span class="yk-d" style="background: #EF7B6B"></span>第1コース</div>
+        <div class="yk-b">9:10</div>
+        <div class="yk-s">開始</div>
+      </a>
+      <a href="Course2.dc.html" class="yk" data-k="course" data-s="10:50" data-e="11:40">
+        <div class="yk-l"><span class="yk-d" style="background: #2AA39F"></span>第2コース</div>
+        <div class="yk-b">10:50</div>
+        <div class="yk-s">開始</div>
+      </a>
+    </div>
+  </div>
+
+</div>
+</template>
+<script src="app.js"></script>
+<script>
+
+class Component extends DCLogic {
+
+ymtGroups() { return { A: { name: '赤', col: '#D6482E', fg: '#FFFFFF', ink: '#D6482E' }, B: { name: '青', col: '#1A3A8C', fg: '#FFFFFF', ink: '#1A3A8C' }, C: { name: '黄', col: '#FFCC1A', fg: '#3A2A00', ink: '#E8B000' }, D: { name: '緑', col: '#2E8B57', fg: '#FFFFFF', ink: '#2E8B57' } }; }
+ymtLoad() { try { const v = JSON.parse(localStorage.getItem('ymt-seat') || 'null'); if (v && this.ymtGroups()[v.g] && v.n >= 1 && v.n <= 8) return v; } catch (e) {} return null; }
+ymtSave(v) { try { localStorage.setItem('ymt-seat', JSON.stringify(v)); } catch (e) {} }
+ymtSched(g) {
+  // ※グループ別の時間割は仮。正式な時間割が届いたら、ここをグループごとに差し替える
+  const base = [
+    { t: '7:15', title: '旭川ホテル発', sub: 'プレミアホテル-CABIN-旭川 ・ バス', bar: '#8A93A8', next: true },
+    { t: '8:45', title: '会場着', sub: '山本組砕石工業 破石プラント', bar: '#8A93A8' },
+    { t: '9:00', title: '開会式・オープニング', sub: 'ゲストハウス', bar: '#8A93A8' },
+    { t: '9:10', title: '試乗 1本目 SUVセッション', sub: '第1コース-A ・ Corolla Cross(AWD)', bar: '#EF7B6B', ride: 1 },
+    { t: '10:00', title: '試乗 2本目 オールシーズン', sub: '第1コース-B ・ Corolla TOURING Hybrid(AWD)', bar: '#EF7B6B', ride: 1 },
+    { t: '10:50', title: '試乗 3本目 スタッドレス', sub: '第2コース ・ Corolla TOURING Hybrid(AWD)', bar: '#2AA39F', ride: 2 },
+    { t: '11:40', title: 'アンケート・閉会式', sub: 'ゲストハウス', bar: '#8A93A8' },
+    { t: '11:50', title: 'お昼ご飯', sub: 'ゲストハウス ・ 課長スペシャル', bar: '#C9962B' },
+    { t: '12:45', title: '解散', sub: 'バスで旭川へ / 自車の方は現地解散', bar: '#8A93A8' }
+  ];
+  const by = { A: base, B: base, C: base, D: base };
+  return by[g] || base;
+}
+
+componentDidMount() { this.tick(); this._ci = setInterval(() => this.tick(), 10000); }
+componentWillUnmount() { clearInterval(this._ci); }
+tick() {
+  const d = new Date(), w = '日月火水木金土'[d.getDay()];
+  if (this._clk) this._clk.textContent = (d.getMonth() + 1) + '/' + d.getDate() + '(' + w + ') ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+  const row = this._row; if (!row) return;
+  const now = d.getHours() * 60 + d.getMinutes();
+  const mm = (t) => { const p = t.split(':'); return +p[0] * 60 + +p[1]; };
+  const cards = Array.from(row.querySelectorAll('.yk'));
+  const live = [], album = [], done = [];
+  cards.forEach((c) => {
+    const k = c.dataset.k, b = c.querySelector('.yk-b'), s = c.querySelector('.yk-s');
+    c.classList.remove('on', 'end'); b.classList.remove('t', 'yk-r');
+    if (k === 'album') { b.classList.add('t'); album.push(c); return; }
+    const st = c.dataset.s, en = c.dataset.e, a = mm(st), z = mm(en);
+    if (now < a) { b.innerHTML = k === 'live' ? st + '<span style="font-size: 13px; font-weight: 700">〜</span>' : st; s.textContent = k === 'live' ? en + 'まで' : '開始'; c._st = 1; live.push(c); }
+    else if (now < z) { b.textContent = k === 'live' ? '配信中' : '試乗中'; b.classList.add('t', 'yk-r'); s.textContent = k === 'live' ? '今すぐ見る' : en + 'まで'; c._st = 0; live.push(c); }
+    else { b.textContent = '終了'; b.classList.add('t'); s.textContent = st + '〜' + en; c.classList.add('end'); done.push(c); }
+  });
+  live.sort((x, y) => mm(x.dataset.s) - mm(y.dataset.s));
+  const order = live.concat(album, done);
+  (live[0] || album[0]).classList.add('on');
+  order.forEach((c) => row.appendChild(c));
+}
+renderVals() { if (this._seat === undefined) { this._seat = this.ymtLoad(); } const seat = this._seat; return { who: seat ? seat.g + seat.n + ' さん' : '参加者さん', setClock: (el) => { this._clk = el; this.tick(); }, setRow: (el) => { this._row = el; this.tick(); } }; }
+}
+
+if (typeof Component !== 'undefined') window.Component = Component;
+</script>
+</body></html>

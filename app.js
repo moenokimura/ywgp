@@ -1,0 +1,178 @@
+/* 山本アプリ — standalone runtime (renders the screen templates without the design editor) */
+(function () {
+  'use strict';
+  window.DCLogic = class DCLogic {
+    constructor() { this.state = {}; }
+    setState(patch) {
+      this.state = Object.assign({}, this.state, typeof patch === 'function' ? patch(this.state) : patch);
+      if (this.__render) this.__render();
+    }
+  };
+
+  const RE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  function lookup(scope, expr) {
+    expr = expr.trim();
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+    let v = scope;
+    for (const k of expr.split('.')) { if (v == null) return undefined; v = v[k]; }
+    return v;
+  }
+  function interp(str, scope) {
+    return str.replace(RE, (_, e) => { const v = lookup(scope, e); return v == null ? '' : String(v); });
+  }
+  function single(str) { const m = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(str); return m ? m[1] : null; }
+
+  function proc(node, scope, refs) {
+    if (node.nodeType === 3) { if (node.nodeValue.indexOf('{{') >= 0) node.nodeValue = interp(node.nodeValue, scope); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName.toLowerCase();
+    if (tag === 'sc-if') {
+      const e = single(node.getAttribute('value') || '');
+      const ok = e ? !!lookup(scope, e) : false;
+      const frag = document.createDocumentFragment();
+      if (ok) { while (node.firstChild) frag.appendChild(node.firstChild); Array.from(frag.childNodes).forEach((c) => proc(c, scope, refs)); }
+      node.replaceWith(frag);
+      return;
+    }
+    if (tag === 'sc-for') {
+      const e = single(node.getAttribute('list') || '');
+      const as = node.getAttribute('as') || 'item';
+      const list = (e && lookup(scope, e)) || [];
+      const frag = document.createDocumentFragment();
+      list.forEach((item, i) => {
+        const s = Object.create(scope); s[as] = item; s[as + 'Index'] = i;
+        const holder = document.createElement('div');
+        Array.from(node.childNodes).forEach((c) => holder.appendChild(c.cloneNode(true)));
+        Array.from(holder.childNodes).forEach((c) => proc(c, s, refs));
+        while (holder.firstChild) frag.appendChild(holder.firstChild);
+      });
+      node.replaceWith(frag);
+      return;
+    }
+    for (const a of Array.from(node.attributes)) {
+      const name = a.name, val = a.value;
+      if (name.indexOf('hint-') === 0) { node.removeAttribute(name); continue; }
+      if (val.indexOf('{{') < 0) continue;
+      const lname = name.toLowerCase();
+      if (lname.indexOf('on') === 0 && lname.length > 2) {
+        node.removeAttribute(name);
+        const fn = lookup(scope, single(val) || '');
+        if (typeof fn === 'function') node.addEventListener(lname.slice(2), (ev) => fn(ev));
+      } else if (lname === 'ref') {
+        node.removeAttribute(name);
+        const fn = lookup(scope, single(val) || '');
+        if (typeof fn === 'function') refs.push([fn, node]);
+      } else {
+        node.setAttribute(name, interp(val, scope));
+      }
+    }
+    Array.from(node.childNodes).forEach((c) => proc(c, scope, refs));
+  }
+
+  function fit(root) {
+    const scr = root.firstElementChild; if (!scr) return;
+    const W = 390, H = 844, vw = window.innerWidth, vh = window.innerHeight;
+    const s = Math.min(vw / W, 1.6);
+    const Hs = Math.ceil(vh / s);
+    root.style.width = W + 'px';
+    root.style.transformOrigin = '0 0';
+    root.style.transform = 'scale(' + s + ')';
+    root.style.marginLeft = Math.max(0, (vw - W * s) / 2) + 'px';
+    scr.style.height = Hs + 'px';
+    // home map: shrink the 600px map box on short screens so the card below stays visible
+    const box = Array.from(scr.children).find((c) => /height:\s*600px/.test(c.getAttribute('style') || '') && /position:\s*relative/.test(c.getAttribute('style') || ''));
+    if (box) {
+      let inner = box.querySelector(':scope > .fit-inner');
+      if (!inner) {
+        inner = document.createElement('div'); inner.className = 'fit-inner';
+        inner.style.cssText = 'position:absolute;left:0;top:0;width:390px;height:600px;transform-origin:0 0';
+        while (box.firstChild) inner.appendChild(box.firstChild);
+        box.appendChild(inner);
+      }
+      const h = Hs < H ? Math.max(380, 600 - (H - Hs)) : 600;
+      const k = h / 600;
+      box.style.height = h + 'px';
+      inner.style.transform = k < 1 ? 'translateX(' + ((W - W * k) / 2) + 'px) scale(' + k + ')' : '';
+    }
+    // opening: scale the whole intro to fit short screens
+    const intro = scr.querySelector('.y-intro');
+    if (intro) {
+      const k2 = Math.min(1, Hs / H);
+      intro.style.height = H + 'px'; intro.style.bottom = 'auto';
+      intro.style.transformOrigin = '50% 0';
+      intro.style.transform = k2 < 1 ? 'scale(' + k2 + ')' : '';
+      intro.style.boxShadow = k2 < 1 ? '0 0 0 600px #050B1E' : '';
+      intro.style.overflow = 'hidden';
+    }
+  }
+
+
+  /* ---- 画面切り替え演出 ---- */
+  const EASE = 'cubic-bezier(.2,.8,.2,1)';
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function () {
+    const st = document.createElement('style');
+    st.textContent = 'a,button{transition:scale .16s ' + EASE + ',filter .16s}a:active,button:active{scale:.96;filter:brightness(.96)}';
+    document.head.appendChild(st);
+  })();
+  function enter(root) {
+    let dir = null;
+    try { dir = sessionStorage.getItem('yDir'); sessionStorage.removeItem('yDir'); } catch (e) {}
+    if (reduce || !root.animate || !dir) return;
+    const k = dir === 'fwd' ? [{ opacity: 0, translate: '48px 0' }, { opacity: 1, translate: '0 0' }]
+      : dir === 'back' ? [{ opacity: 0, translate: '-48px 0' }, { opacity: 1, translate: '0 0' }]
+      : [{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }];
+    root.animate(k, { duration: dir === 'fade' ? 260 : 340, easing: EASE });
+  }
+  function wireLinks(root) {
+    document.addEventListener('click', (ev) => {
+      const a = ev.target.closest && ev.target.closest('a[href]');
+      if (!a || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || a.target === '_blank') return;
+      const href = a.getAttribute('href');
+      if (!/\.dc\.html$|^index\.html$/.test(href) || /^https?:/.test(href)) return;
+      if (location.pathname.endsWith('/' + href)) { ev.preventDefault(); return; }
+      if (a.dataset.instant) {
+        ev.preventDefault();
+        document.documentElement.style.background = document.body.style.background = '#FFFFFF';
+        location.replace(href);
+        return;
+      }
+      const dir = (a.closest('nav') || (a.parentElement && a.parentElement.querySelector(':scope > [aria-current]'))) ? 'fade' : (/戻る/.test(a.getAttribute('aria-label') || '') || href === 'Main.dc.html') ? 'back' : 'fwd';
+      try { sessionStorage.setItem('yDir', dir); } catch (e) {}
+      if (reduce || !root.animate) return;
+      ev.preventDefault();
+      const out = dir === 'fwd' ? { opacity: 0, translate: '-24px 0' } : dir === 'back' ? { opacity: 0, translate: '24px 0' } : { opacity: 0 };
+      const an = root.animate([{ opacity: 1, translate: '0 0' }, out], { duration: 160, easing: 'ease-in', fill: 'forwards' });
+      an.onfinish = () => { location.href = href; };
+    });
+    window.addEventListener('pageshow', (e) => { if (e.persisted) root.getAnimations().forEach((x) => x.cancel()); });
+  }
+
+  function boot() {
+    const tpl = document.getElementById('dc-template');
+    const root = document.getElementById('app');
+    const Comp = window.Component || class extends window.DCLogic { renderVals() { return {}; } };
+    const c = new Comp();
+    const render = () => {
+      const keep = Array.from(root.querySelectorAll('main')).map((m) => m.scrollTop);
+      const frag = tpl.content.cloneNode(true);
+      const refs = [];
+      const vals = (c.renderVals && c.renderVals()) || {};
+      Array.from(frag.childNodes).forEach((n) => proc(n, vals, refs));
+      root.replaceChildren(frag);
+      refs.forEach(([fn, el]) => fn(el));
+      fit(root);
+      Array.from(root.querySelectorAll('main')).forEach((m, i) => { if (keep[i]) m.scrollTop = keep[i]; });
+    };
+    c.__render = render;
+    render();
+    window.addEventListener('resize', () => fit(root));
+    wireLinks(root);
+    if (!root.querySelector('.y-intro')) enter(root);
+    if (c.componentDidMount) c.componentDidMount();
+    window.addEventListener('pagehide', () => { if (c.componentWillUnmount) c.componentWillUnmount(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

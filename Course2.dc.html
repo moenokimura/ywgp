@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>YWGP 第2コース</title>
+<meta name="theme-color" content="#F5F7F6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="YWGP">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-192.png">
+<style>@font-face{font-family:'YPoppins';src:url('img/dmsans.ttf') format('truetype');font-weight:100 900;font-display:swap}.sf,.t-serif,.o-serif{font-weight:400 !important}</style><style>@keyframes kTw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.85;transform:scale(1)}}.kr{animation:kTw 3.6s ease-in-out infinite;pointer-events:none}.kr.w{filter:drop-shadow(0 0 1.5px rgba(90,110,200,.6))}@keyframes kSh{0%,62%{transform:translateX(-120%)}86%,100%{transform:translateX(330%)}}.yk.on{position:relative;overflow:hidden}.yk.on::after{content:"";position:absolute;top:0;left:0;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.26) 50%,rgba(255,255,255,0) 100%);animation:kSh 6s ease-in-out infinite;pointer-events:none}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>main>*{flex-shrink:0}
+body{margin:0}
+a{color:#2B6CA3}a:hover{color:#1F527F}
+button,textarea{font-family:inherit}
+a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,button:active{scale:.96;filter:brightness(.96)}
+.sf{font-family:'YPoppins','Poppins',sans-serif}
+</style>
+
+<style>html,body{margin:0;height:100%;background:#F5F7F6;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}#app{position:absolute;left:0;top:0}</style>
+</head><body>
+<div id="app"></div>
+<template id="dc-template">
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: linear-gradient(180deg,#EEF3FF 0%,#D9E3FA 100%); font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif; color: #0F2350; display: flex; flex-direction: column; overflow: hidden; position: relative">
+<header style="flex-shrink: 0; padding: 22px 20px 18px; background: #2AA39F; color: #FFFFFF; display: flex; align-items: center; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; color: #2AA39F; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; flex-shrink: 0">2</div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 12px; font-weight: 700; opacity: 0.85">スノーフラット</div><h1 style="margin: 0; font-size: 24px; font-weight: 700">第2コース</h1></div>
+</header>
+<main style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 16px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; background: transparent">
+<a href="Main.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 14px 0 10px; border-radius: 999px; background: #FFFFFF; color: #0F2350; font-size: 13px; font-weight: 700; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F2350" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>マップに戻る</a>
+<button onClick="{{open}}" aria-label="コース図を拡大" style="position: relative; padding: 0; border: 0; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 20px rgba(11,26,58,0.12); display: block; width: 100%">
+<img src="img/map-c2-a.jpg" alt="第2コースのコース図" style="display: block; width: 100%; height: 230px; object-fit: cover">
+<span style="position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; background: rgba(11,26,58,0.85); color: #FFFFFF; font-size: 12px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4M11 8v6M8 11h6"></path></svg>タップで拡大</span>
+</button>
+<div style="display: flex; gap: 10px"><div style="flex: 1; background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 700; color: #5A6680">1周</div><div style="font-size: 17px; font-weight: 700">1600m</div></div><div style="flex: 1; background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 700; color: #5A6680">開始</div><div style="font-size: 17px; font-weight: 900">10:50</div></div></div>
+<section style="background: #FFFFFF; border-radius: 16px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; flex-direction: column; gap: 1px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">コースの特徴</h2></div><ul style="margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.8; color: #3A4766"><li>コース名:スノーフラット</li><li>直線のスラローム区間</li><li>50Rの定常円</li><li>パイロンのエリア</li></ul></section>
+<section style="background: #FFFFFF; border-radius: 16px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; flex-direction: column; gap: 1px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">このコースのセッション</h2></div>
+<div style="border: 1px solid #ECEFF5; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #2AA39F; padding: 3px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0">第2コース</span><span style="font-size: 14px; font-weight: 700">スタッドレス新商品<span style="display: inline-block; white-space: nowrap">乗り比べ</span></span><span style="margin-left: auto; font-size: 12px; font-weight: 700; color: #5A6680">10:50〜</span></div>
+<div style="font-size: 12px; color: #3A4766">Corolla TOURING Hybrid(AWD)</div>
+<ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.75; color: #0F2350"><li>DL WINTER MAXX ICE Pro</li><li>MI X-Ice Snow+</li><li>GY Ice NAVI 8</li><li>BS BLIZZAK WZ1</li></ul>
+</div>
+</section>
+<p style="margin: 0; font-size: 11px; color: #5A6680">コース図はイメージです(TMP北海道様向けご提案資料をもとに作成)</p>
+</main>
+<nav aria-label="メインメニュー" style="height: 72px; flex-shrink: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: linear-gradient(180deg,#3D68D2 0%,#2A4FB0 100%);">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; color: #B9CBF3; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="#B9CBF3" aria-hidden="true"><path d="M12 3l9 7.5V21h-6v-6H9v6H3V10.5z"></path></svg><span>ホーム</span></a>
+<a href="Shijo.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; color: #B9CBF3; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B9CBF3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M12 14.5V21M9.6 11.2L3.4 9.6M14.4 11.2l6.2-1.6"></path></svg><span>試乗</span></a>
+<a href="Movie.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; color: #B9CBF3; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B9CBF3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h11a3 3 0 0 1 3 3v9"></path><rect x="3" y="7.5" width="15" height="13" rx="2.5"></rect><path d="M9 11.5v5l4-2.5z" fill="#B9CBF3"></path></svg><span>ギャラリー</span></a>
+<a href="Food.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; color: #B9CBF3; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B9CBF3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10"></path><path d="M17 21V3c-2 1-3 4-3 7v3h3"></path></svg><span>フード</span></a>
+<a href="Survey.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; color: #B9CBF3; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B9CBF3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"></path></svg><span>アンケート</span></a>
+<a href="Omiyage.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; color: #B9CBF3; text-decoration: none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B9CBF3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z"></path><path d="M9 4v14M15 6v14"></path></svg><span>士別市</span></a>
+</nav>
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: #0E1B17; z-index: 20; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<img src="img/map-c2-a.jpg" alt="第2コースのコース図(拡大)" style="position: absolute; left: 50%; top: 50%; width: 690px; height: auto; transform: translate(-50%,-50%) rotate(90deg)">
+<button onClick="{{close}}" aria-label="閉じる" style="position: absolute; right: 16px; top: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div style="position: absolute; left: 16px; bottom: 20px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.15); color: #FFFFFF; font-size: 12px; font-weight: 700">携帯を横にすると見やすいよ</div>
+</div>
+</sc-if>
+</div>
+</template>
+<script src="app.js"></script>
+<script>
+
+class Component extends DCLogic {
+renderVals() {
+const o = !!(this.state && this.state.o);
+return { isOpen: o, open: () => this.setState({ o: true }), close: () => this.setState({ o: false }) };
+}
+}
+
+if (typeof Component !== 'undefined') window.Component = Component;
+</script>
+</body></html>
