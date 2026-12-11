@@ -102,7 +102,17 @@
       const k2 = Math.min(1, Hs / H);
       intro.style.height = H + 'px'; intro.style.bottom = 'auto';
       intro.style.transformOrigin = '50% 0';
-      intro.style.transform = k2 < 1 ? 'scale(' + k2 + ')' : '';
+      if (!window._yFull) intro.style.transform = k2 < 1 ? 'scale(' + k2 + ')' : '';
+      // 雲が開くタイミングで、縮めていたオープニングを画面いっぱいに広げて左右の黒帯を消す
+      if (k2 < 1 && !window._yGrow) {
+        window._yGrow = 1;
+        const wait = Math.max(0, 6700 - performance.now());
+        setTimeout(() => {
+          window._yFull = 1;
+          intro.style.transition = 'transform 1.3s cubic-bezier(.45,0,.3,1)';
+          intro.style.transform = 'scale(1)';
+        }, wait);
+      }
       intro.style.boxShadow = k2 < 1 ? '0 0 0 600px #050B1E' : '';
       intro.style.overflow = 'hidden';
     }
