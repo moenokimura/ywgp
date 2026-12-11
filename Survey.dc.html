@@ -91,10 +91,9 @@ a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,but
 <div style="position: relative; width: 76px; height: 76px; margin-bottom: 8px"><div style="position: absolute; inset: 0; border-radius: 50%; background: #2F5BC6; animation: ySvRing 1s ease-out .35s both"></div><div style="position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(135deg,#3D68D2,#2A4FB0); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(47,91,198,0.35); animation: ySvPop .5s cubic-bezier(.2,.8,.2,1) both"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-dasharray="30" style="animation: ySvDraw .4s ease-out .3s both"></path></svg></div></div>
 <div style="font-size: 20px; font-weight: 700; color: #0F2350">送信しました</div>
 <div style="font-size: 13px; color: #5A6680; text-align: center; line-height: 1.6">{{doneName}}のアンケート、<br>ご回答ありがとうございました!</div>
-<div style="height: 6px"></div>
-<div style="font-size: 12px; font-weight: 700; color: #2F5BC6; margin-bottom: 12px">{{doneCount}} / 3 回答済み</div>
-<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button onClick="{{goNext}}" style="width: 100%; height: 48px; border: 0; border-radius: 999px; background: linear-gradient(135deg,#3D68D2 0%,#2A4FB0 100%); color: #FFFFFF; font-size: 15px; font-weight: 700; font-family: inherit">次は{{nextName}}へ</button></sc-if>
-<button onClick="{{closeDone}}" style="width: 100%; height: 44px; border: 0; border-radius: 999px; background: transparent; color: #5A6680; font-size: 14px; font-weight: 700; font-family: inherit">閉じる</button>
+<div style="margin-top: 6px; font-size: 14px; font-weight: 700; color: #0F2350; text-align: center">{{doneMsg}}</div>
+<div style="margin: 14px 0 14px; padding: 4px 12px; border-radius: 999px; background: #EEF3FF; font-size: 12px; font-weight: 700; color: #2F5BC6">{{doneLeft}}</div>
+<button onClick="{{closeDone}}" style="width: 100%; height: 48px; border: 0; border-radius: 999px; background: linear-gradient(135deg,#3D68D2 0%,#2A4FB0 100%); color: #FFFFFF; font-size: 15px; font-weight: 700; font-family: inherit">閉じる</button>
 </div></div></sc-if>
 </div>
 </template>
@@ -119,10 +118,8 @@ sbLabel: st.sending === ses ? '送信中…' : ((st.sent === ses || ansd[ses]) ?
 submit: () => { if (st.sending) return; this.setState({ sending: ses }); setTimeout(() => { let d = {}; try { d = JSON.parse(localStorage.getItem('ymt-survey') || '{}') || {}; } catch (e) {} d[ses] = true; try { localStorage.setItem('ymt-survey', JSON.stringify(d)); } catch (e) {} try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {} this.setState({ sending: null, sent: ses, done: ses }); }, 650); },
 showDone: !!st.done,
 doneName: st.done ? S[st.done][0].replace('\n', '') : '',
-doneCount: (() => { let d = {}; try { d = JSON.parse(localStorage.getItem('ymt-survey') || '{}') || {}; } catch (e) {} return Object.keys(S).filter((k) => d[k]).length; })(),
-hasNext: (() => { let d = {}; try { d = JSON.parse(localStorage.getItem('ymt-survey') || '{}') || {}; } catch (e) {} return Object.keys(S).some((k) => !d[k]); })(),
-nextName: (() => { let d = {}; try { d = JSON.parse(localStorage.getItem('ymt-survey') || '{}') || {}; } catch (e) {} const k = Object.keys(S).find((x) => !d[x]); return k ? S[k][0].replace('\n', '') : ''; })(),
-goNext: () => { let d = {}; try { d = JSON.parse(localStorage.getItem('ymt-survey') || '{}') || {}; } catch (e) {} const k = Object.keys(S).find((x) => !d[x]); this.setState({ done: null, ses: k || ses, tire: null }); try { const m = document.querySelector('main'); if (m) m.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} },
+doneMsg: (() => { let d = {}; try { d = JSON.parse(localStorage.getItem('ymt-survey') || '{}') || {}; } catch (e) {} return Object.keys(S).every((k) => d[k]) ? 'すべてのセッション、おつかれさまでした' : '次のセッションもご安全に!'; })(),
+doneLeft: (() => { let d = {}; try { d = JSON.parse(localStorage.getItem('ymt-survey') || '{}') || {}; } catch (e) {} const left = Object.keys(S).filter((k) => !d[k]).length; return left ? '未回答 ' + left + ' / 3' : '3 / 3 回答済み'; })(),
 closeDone: () => this.setState({ done: null }),
 cars: Object.keys(S).map((k) => ({ label: S[k][0], on: k===ses ? 'true':'false', bg: k===ses?'#2F5BC6':'#FFFFFF', fg: k===ses?'#FFFFFF':'#0F2350', border: k===ses?'#2F5BC6':'#DCE1EB', pick: () => this.setState({ ses: k, tire: null }) })),
 tires: tires.map((t) => ({ label: t, on: t===tire ? 'true':'false', bg: t===tire?'#2F5BC6':'#FFFFFF', fg: t===tire?'#FFFFFF':'#0F2350', border: t===tire?'#2F5BC6':'#DCE1EB', pick: () => this.setState({ tire: t }) })),
