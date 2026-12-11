@@ -73,7 +73,7 @@
 
   function fit(root) {
     const scr = root.firstElementChild; if (!scr) return;
-    const W = 390, H = 844, vw = window.innerWidth, vh = window.innerHeight;
+    const W = 390, H = 844, vw = window.innerWidth, vh = Math.min(window.innerHeight, document.documentElement.clientHeight || 1e9, (window.visualViewport && window.visualViewport.height) || 1e9);
     const s = Math.min(vw / W, 1.6);
     const Hs = Math.ceil(vh / s);
     root.style.width = W + 'px';
@@ -92,21 +92,28 @@
         while (box.firstChild) inner.appendChild(box.firstChild);
         box.appendChild(inner);
       }
-      const h = Hs < H ? Math.max(360, MB - (H - Hs)) : MB;
-      const k = h / MB;
+      // 下の案内カードが画面からはみ出さないよう、はみ出す分だけマップを縮める
+      const content = Array.from(scr.children).find((c) => c !== box && /flex:\s*1/.test(c.getAttribute('style') || ''));
+      let h = Hs < H ? Math.max(360, MB - (H - Hs)) : MB;
       box.style.height = h + 'px';
-      // 縮めたときに左右にできる隙間を、マップの端の色をのばして埋める
-      const src = (inner.querySelector('img') || {}).src;
-      const off = (W - W * k) / 2;
-      ['l', 'r'].forEach((side) => {
-        let f = box.querySelector(':scope > .fit-fill-' + side);
-        if (k < 1 && src) {
-          if (!f) { f = document.createElement('div'); f.className = 'fit-fill-' + side; box.insertBefore(f, inner); }
-          const bw = W * (off + 2) / 6;
-          f.style.cssText = 'position:absolute;top:0;' + (side === 'l' ? 'left:0;' : 'right:0;') + 'width:' + (off + 2) + 'px;height:' + h + 'px;background:url(' + JSON.stringify(src) + ') ' + (side === 'l' ? '0' : '100%') + ' 0/' + bw + 'px ' + (600 * k) + 'px no-repeat;filter:blur(1.5px);pointer-events:none';
-        } else if (f) f.style.display = 'none';
-      });
-      inner.style.transform = k < 1 ? 'translateX(' + ((W - W * k) / 2) + 'px) scale(' + k + ')' : '';
+      if (content) { const over = content.scrollHeight - content.clientHeight; if (over > 0) h = Math.max(340, h - over - 12); }
+      const apply = (h) => {
+        const k = h / MB;
+        box.style.height = h + 'px';
+        // 縮めたときに左右にできる隙間を、マップの端の色をのばして埋める
+        const src = (inner.querySelector('img') || {}).src;
+        const off = (W - W * k) / 2;
+        ['l', 'r'].forEach((side) => {
+          let f = box.querySelector(':scope > .fit-fill-' + side);
+          if (k < 1 && src) {
+            if (!f) { f = document.createElement('div'); f.className = 'fit-fill-' + side; box.insertBefore(f, inner); }
+            const bw = W * (off + 2) / 6;
+            f.style.cssText = 'position:absolute;top:0;' + (side === 'l' ? 'left:0;' : 'right:0;') + 'width:' + (off + 2) + 'px;height:' + h + 'px;background:url(' + JSON.stringify(src) + ') ' + (side === 'l' ? '0' : '100%') + ' 0/' + bw + 'px ' + (600 * k) + 'px no-repeat;filter:blur(1.5px);pointer-events:none';
+          } else if (f) f.style.display = 'none';
+        });
+        inner.style.transform = k < 1 ? 'translateX(' + ((W - W * k) / 2) + 'px) scale(' + k + ')' : '';
+      };
+      apply(h);
     }
     // opening: scale the whole intro to fit short screens
     const intro = scr.querySelector('.y-intro');
@@ -191,6 +198,8 @@
     c.__render = render;
     render();
     window.addEventListener('resize', () => fit(root));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => fit(root));
+    setTimeout(() => fit(root), 400);
     wireLinks(root);
     if (!root.querySelector('.y-intro')) enter(root);
     if (c.componentDidMount) c.componentDidMount();
