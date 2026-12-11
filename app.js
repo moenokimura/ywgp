@@ -82,7 +82,8 @@
     root.style.marginLeft = Math.max(0, (vw - W * s) / 2) + 'px';
     scr.style.height = Hs + 'px';
     // home map: shrink the 600px map box on short screens so the card below stays visible
-    const box = Array.from(scr.children).find((c) => /height:\s*600px/.test(c.getAttribute('style') || '') && /position:\s*relative/.test(c.getAttribute('style') || ''));
+    const box = Array.from(scr.children).find((c) => /height:\s*(600|545)px/.test(c.getAttribute('style') || '') && /position:\s*relative/.test(c.getAttribute('style') || ''));
+    const MB = box && box._mb ? box._mb : (box ? (box._mb = /height:\s*545px/.test(box.getAttribute('style')) ? 545 : 600) : 600);
     if (box) {
       let inner = box.querySelector(':scope > .fit-inner');
       if (!inner) {
@@ -91,9 +92,20 @@
         while (box.firstChild) inner.appendChild(box.firstChild);
         box.appendChild(inner);
       }
-      const h = Hs < H ? Math.max(380, 600 - (H - Hs)) : 600;
-      const k = h / 600;
+      const h = Hs < H ? Math.max(360, MB - (H - Hs)) : MB;
+      const k = h / MB;
       box.style.height = h + 'px';
+      // 縮めたときに左右にできる隙間を、マップの端の色をのばして埋める
+      const src = (inner.querySelector('img') || {}).src;
+      const off = (W - W * k) / 2;
+      ['l', 'r'].forEach((side) => {
+        let f = box.querySelector(':scope > .fit-fill-' + side);
+        if (k < 1 && src) {
+          if (!f) { f = document.createElement('div'); f.className = 'fit-fill-' + side; box.insertBefore(f, inner); }
+          const bw = W * (off + 2) / 6;
+          f.style.cssText = 'position:absolute;top:0;' + (side === 'l' ? 'left:0;' : 'right:0;') + 'width:' + (off + 2) + 'px;height:' + h + 'px;background:url(' + JSON.stringify(src) + ') ' + (side === 'l' ? '0' : '100%') + ' 0/' + bw + 'px ' + (600 * k) + 'px no-repeat;filter:blur(1.5px);pointer-events:none';
+        } else if (f) f.style.display = 'none';
+      });
       inner.style.transform = k < 1 ? 'translateX(' + ((W - W * k) / 2) + 'px) scale(' + k + ')' : '';
     }
     // opening: scale the whole intro to fit short screens
