@@ -92,11 +92,17 @@
         while (box.firstChild) inner.appendChild(box.firstChild);
         box.appendChild(inner);
       }
-      // 下の案内カードが画面からはみ出さないよう、はみ出す分だけマップを縮める
+      // マップの高さ = 画面の高さ − ナビ − 下の案内の中身の高さ（はみ出しも余白もできないように）
       const content = Array.from(scr.children).find((c) => c !== box && /flex:\s*1/.test(c.getAttribute('style') || ''));
-      let h = Hs < H ? Math.max(360, MB - (H - Hs)) : MB;
-      box.style.height = h + 'px';
-      if (content) { const over = content.scrollHeight - content.clientHeight; if (over > 0) h = Math.max(340, h - over - 12); }
+      const nav = Array.from(scr.children).find((c) => c.tagName === 'NAV');
+      let h = MB;
+      if (content && nav) {
+        const cs = getComputedStyle(content);
+        const kids = Array.from(content.children).filter((c) => getComputedStyle(c).position !== 'absolute' && c.offsetParent !== null);
+        let need = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + (parseFloat(cs.rowGap || cs.gap) || 0) * Math.max(0, kids.length - 1);
+        kids.forEach((c) => { const m = getComputedStyle(c); need += Math.max(c.offsetHeight, c.scrollHeight) + parseFloat(m.marginTop) + parseFloat(m.marginBottom); });
+        h = Math.min(MB, Math.max(340, Math.floor(Hs - nav.offsetHeight - need)));
+      } else if (Hs < H) h = Math.max(360, MB - (H - Hs));
       const apply = (h) => {
         const k = h / MB;
         box.style.height = h + 'px';
