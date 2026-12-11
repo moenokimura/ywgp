@@ -249,6 +249,7 @@ a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,but
 
 class Component extends DCLogic {
 componentDidMount() {
+  try { sessionStorage.setItem('yFromOp', '1'); } catch (e) {}
   this.tick(); this._ci = setInterval(() => this.tick(), 10000);
   this._start = Date.now(); this._on = false;
   const a = new Audio('img/opening-se-fade.mp4');
