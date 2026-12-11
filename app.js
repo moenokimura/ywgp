@@ -103,21 +103,14 @@
         kids.forEach((c) => { const m = getComputedStyle(c); need += Math.max(c.offsetHeight, c.scrollHeight) + parseFloat(m.marginTop) + parseFloat(m.marginBottom); });
         h = Math.min(MB, Math.max(340, Math.floor(Hs - nav.offsetHeight - need)));
       } else if (Hs < H) h = Math.max(360, MB - (H - Hs));
+      // 地図は縮めずに横幅いっぱいのまま。高さが足りないときは上下を少しずつ切る
       const apply = (h) => {
-        const k = h / MB;
+        const d = MB - h;
         box.style.height = h + 'px';
-        // 縮めたときに左右にできる隙間を、マップの端の色をのばして埋める
-        const src = (inner.querySelector('img') || {}).src;
-        const off = (W - W * k) / 2;
-        ['l', 'r'].forEach((side) => {
-          let f = box.querySelector(':scope > .fit-fill-' + side);
-          if (k < 1 && src) {
-            if (!f) { f = document.createElement('div'); f.className = 'fit-fill-' + side; box.insertBefore(f, inner); }
-            const bw = W * (off + 2) / 6;
-            f.style.cssText = 'position:absolute;top:0;' + (side === 'l' ? 'left:0;' : 'right:0;') + 'width:' + (off + 2) + 'px;height:' + h + 'px;background:url(' + JSON.stringify(src) + ') ' + (side === 'l' ? '0' : '100%') + ' 0/' + bw + 'px ' + (600 * k) + 'px no-repeat;filter:blur(1.5px);pointer-events:none';
-          } else if (f) f.style.display = 'none';
-        });
-        inner.style.transform = k < 1 ? 'translateX(' + ((W - W * k) / 2) + 'px) scale(' + k + ')' : '';
+        box.querySelectorAll(':scope > .fit-fill-l, :scope > .fit-fill-r').forEach((f) => { f.style.display = 'none'; });
+        inner.style.transform = d > 0 ? 'translateY(' + (-Math.round(d / 2)) + 'px)' : '';
+        inner.querySelectorAll('.fit-top').forEach((e) => { e.style.marginTop = d > 0 ? Math.round(d / 2) + 'px' : ''; });
+        inner.querySelectorAll('.fit-bot').forEach((e) => { e.style.marginTop = d > 0 ? (-Math.round(d / 2)) + 'px' : ''; });
       };
       apply(h);
     }
