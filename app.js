@@ -92,6 +92,7 @@
         while (box.firstChild) inner.appendChild(box.firstChild);
         box.appendChild(inner);
       }
+      const zl = inner.querySelector('.map-zoom'); if (zl) setupZoom(box, zl);
       // マップの高さ = 画面の高さ − ナビ − 下の案内の中身の高さ（はみ出しも余白もできないように）
       const content = Array.from(scr.children).find((c) => c !== box && /flex:\s*1/.test(c.getAttribute('style') || ''));
       const nav = Array.from(scr.children).find((c) => c.tagName === 'NAV');
@@ -206,3 +207,61 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+// ホームのマップを2本指で拡大・縮小、1本指で動かす。ダブルタップで拡大/元に戻す
+function setupZoom(box, layer) {
+  if (layer._z) return; layer._z = 1;
+  box.style.touchAction = 'none';
+  const W = 390, HC = 545;
+  let s = 1, tx = 0, ty = 0;
+  const pts = new Map(); let base = null, moved = false, lastTap = 0, down = null;
+  const btn = document.createElement('button');
+  btn.textContent = '全体を表示';
+  btn.style.cssText = 'position:absolute;left:50%;top:18px;transform:translateX(-50%);z-index:4;display:none;align-items:center;height:32px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 4px 12px rgba(11,26,58,.22);color:#2A4FB0;font-size:13px;font-weight:700;font-family:inherit';
+  box.appendChild(btn);
+  const clamp = () => { s = Math.min(3, Math.max(1, s)); tx = Math.min(0, Math.max(W * (1 - s), tx)); ty = Math.min(0, Math.max(HC * (1 - s), ty)); if (s === 1) { tx = 0; ty = 0; } };
+  const set = (anim) => { clamp(); layer.style.transition = anim ? 'transform .28s ease' : 'none'; layer.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')'; btn.style.display = s > 1.01 ? 'flex' : 'none'; };
+  const loc = (e) => { const r = layer.parentElement.getBoundingClientRect(); const k = r.width / (layer.parentElement.offsetWidth || 390) || 1; return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }; };
+  const snap = () => {
+    const v = Array.from(pts.values());
+    if (v.length >= 2) { const a = v[0], b = v[1]; base = { s, tx, ty, d: Math.hypot(a.x - b.x, a.y - b.y) || 1, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; }
+    else if (v.length === 1) base = { s, tx, ty, cx: v[0].x, cy: v[0].y };
+    else base = null;
+  };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); s = 1; set(true); });
+  box.addEventListener('pointerdown', (e) => {
+    if (e.target === btn) return;
+    pts.set(e.pointerId, loc(e)); if (pts.size === 1) { moved = false; down = loc(e); }
+    snap();
+  }, true);
+  box.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId)) return;
+    const p = loc(e); pts.set(e.pointerId, p);
+    if (down && Math.hypot(p.x - down.x, p.y - down.y) > 6) moved = true;
+    const v = Array.from(pts.values());
+    if (v.length >= 2 && base && base.d) {
+      const a = v[0], b = v[1], d = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      const ns = Math.min(3, Math.max(1, base.s * d / base.d));
+      const px = (base.cx - base.tx) / base.s, py = (base.cy - base.ty) / base.s;
+      s = ns; tx = cx - px * ns; ty = cy - py * ns; moved = true; set(false);
+    } else if (v.length === 1 && base && s > 1) {
+      tx = base.tx + (p.x - base.cx); ty = base.ty + (p.y - base.cy); set(false);
+    }
+  }, true);
+  const up = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    const wasMulti = pts.size > 1; pts.delete(e.pointerId); snap();
+    if (pts.size === 0 && !moved && !wasMulti) {
+      const now = Date.now();
+      if (now - lastTap < 320) {
+        const p = loc(e);
+        if (s > 1.01) s = 1; else { const px = (p.x - tx) / s, py = (p.y - ty) / s; s = 2; tx = p.x - px * s; ty = p.y - py * s; }
+        set(true); lastTap = 0; box._sup = Date.now();
+      } else lastTap = now;
+    }
+    if (moved) box._sup = Date.now();
+  };
+  box.addEventListener('pointerup', up, true);
+  box.addEventListener('pointercancel', up, true);
+  box.addEventListener('click', (e) => { if (e.target !== btn && box._sup && Date.now() - box._sup < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
+}
