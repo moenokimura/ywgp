@@ -109,8 +109,8 @@
         const d = MB - h;
         box.style.height = h + 'px';
         box.querySelectorAll(':scope > .fit-fill-l, :scope > .fit-fill-r').forEach((f) => { f.style.display = 'none'; });
-        // 下の森から先に削る（上は削らない＝上の吹き出しがOPボタンに被らない）。下は68pxまで（場所の表示が第2コースの吹き出しに被らない範囲）
-        const cb = d > 0 ? Math.min(d, 68) : 0, ct = d > 0 ? Math.round(d - cb) : 0;
+        // 下の森から先に削る（上は削らない＝上の吹き出しがOPボタンに被らない）。下は60pxまで（場所の表示が第2コースの吹き出しに被らない範囲）
+        const cb = d > 0 ? Math.min(d, 60) : 0, ct = d > 0 ? Math.round(d - cb) : 0;
         inner.style.transform = ct > 0 ? 'translateY(' + (-ct) + 'px)' : '';
         inner.querySelectorAll('.fit-top').forEach((e) => { e.style.marginTop = ct > 0 ? ct + 'px' : ''; });
         inner.querySelectorAll('.fit-bot').forEach((e) => { e.style.marginTop = d > 0 ? (-Math.round(cb)) + 'px' : ''; });
