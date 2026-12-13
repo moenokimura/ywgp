@@ -68,7 +68,7 @@ a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,but
 <sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; background: #0E1B17; z-index: 20; display: flex; align-items: center; justify-content: center; overflow: hidden">
 <img src="img/map-c2-b.jpg" alt="第2コースのコース図(拡大)" class="c-lb">
-<button onClick="{{close}}" aria-label="閉じる" style="position: absolute; right: 16px; top: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<button onClick="{{close}}" aria-label="閉じる" style="position: absolute; right: 16px; top: 16px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 4px 14px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2350" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 <div class="c-lb-hint" style="position: absolute; left: 16px; bottom: 20px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.15); color: #FFFFFF; font-size: 12px; font-weight: 700">携帯を横にすると見やすいよ</div>
 </div>
 </sc-if>
