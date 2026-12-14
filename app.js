@@ -75,7 +75,7 @@
     const scr = root.firstElementChild; if (!scr) return;
     const W = 390, H = 844, vw = window.innerWidth, vh = Math.min(window.innerHeight, document.documentElement.clientHeight || 1e9, (window.visualViewport && window.visualViewport.height) || 1e9);
     // PC（横長で広い画面）: スマホ画面を縦いっぱいに収めて中央に置き、左に案内を出す
-    const desk = vw >= 900 && vw > vh * 1.15;
+    const desk = vw >= 700 && vw > vh;
     const s = desk ? Math.min((vh - 48) / H, 1.25) : Math.min(vw / W, 1.6);
     const Hs = desk ? H : Math.ceil(vh / s);
     root.style.width = W + 'px';
