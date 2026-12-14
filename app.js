@@ -293,9 +293,12 @@ function setupZoom(box, layer) {
   box.addEventListener('click', (e) => { if (e.target !== btn && box._sup && Date.now() - box._sup < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
 }
 
-// ホームのゲストハウス：充電アイコンで「ゲストハウスにあります」を開閉、外をタップで閉じる
-document.addEventListener('click', (e) => {
-  const pop = document.getElementById('gh-pop'); if (!pop) return;
-  if (e.target.closest && e.target.closest('.gh-sup')) { e.stopPropagation(); pop.style.display = pop.style.display === 'block' ? 'none' : 'block'; return; }
-  if (!pop.contains(e.target)) pop.style.display = 'none';
-}, true);
+// 別ページから #id 付きで来たら、その場所までスクロールして少し光らせる
+window.addEventListener('load', () => {
+  const id = location.hash.slice(1); if (!id) return;
+  const go = (n) => { const el = document.getElementById(id); if (!el) { if (n < 20) setTimeout(() => go(n + 1), 150); return; }
+    el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    el.style.transition = 'background-color .6s'; el.style.backgroundColor = '#FFF1D6';
+    setTimeout(() => { el.style.backgroundColor = ''; }, 1600); };
+  setTimeout(() => go(0), 500);
+});
