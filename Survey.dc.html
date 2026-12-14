@@ -98,13 +98,13 @@ a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,but
 </div></div></sc-if>
 </div>
 </template>
-<script src="i18n.js?v=f2216c91"></script>
-<script src="app.js?v=f2216c91"></script>
+<script src="i18n.js?v=0dade7a7"></script>
+<script src="app.js?v=0dade7a7"></script>
 <script>
 
 class Component extends DCLogic {
 renderVals() {
-const S = {"SUV": ["SUV\nセッション", "Corolla Cross(AWD)", ["DL WINTER MAXX ICE Pro", "MI X-Ice Snow+", "GY ICE NAVI SUV", "BS BLIZZAK ICE PEAK"]], "AS": ["オール\nシーズン", "Corolla TOURING Hybrid(AWD)", ["DL SYNCHRO WEATHER", "MI CROSSCLIMATE 3", "GY VECTOR 4SEASONS GEN3"]], "SL": ["スタッド\nレス", "Corolla TOURING Hybrid(AWD)", ["DL WINTER MAXX ICE Pro", "MI X-Ice Snow+", "GY Ice NAVI 8", "BS BLIZZAK WZ1"]]};
+const S = {"SUV": ["SUV\nセッション", "Corolla Cross(AWD)", ["DL WINTER MAXX SJ8+", "MI X-Ice Snow+", "GY ICE NAVI SUV", "BS BLIZZAK ICE PEAK"]], "AS": ["オール\nシーズン", "Corolla TOURING Hybrid(AWD)", ["DL SYNCHRO WEATHER", "MI CROSSCLIMATE 3", "GY VECTOR 4SEASONS GEN3"]], "SL": ["スタッド\nレス", "Corolla TOURING Hybrid(AWD)", ["DL WINTER MAXX ICE Pro", "MI X-Ice Snow+", "GY Ice NAVI 8", "BS BLIZZAK WZ1"]]};
 const st = this.state || {};
 const ses = st.ses || 'SUV';
 const tires = S[ses][2];
