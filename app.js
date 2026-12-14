@@ -292,3 +292,10 @@ function setupZoom(box, layer) {
   box.addEventListener('pointercancel', up, true);
   box.addEventListener('click', (e) => { if (e.target !== btn && box._sup && Date.now() - box._sup < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
 }
+
+// ホームのゲストハウス：充電アイコンで「ゲストハウスにあります」を開閉、外をタップで閉じる
+document.addEventListener('click', (e) => {
+  const pop = document.getElementById('gh-pop'); if (!pop) return;
+  if (e.target.closest && e.target.closest('.gh-sup')) { e.stopPropagation(); pop.style.display = pop.style.display === 'block' ? 'none' : 'block'; return; }
+  if (!pop.contains(e.target)) pop.style.display = 'none';
+}, true);
