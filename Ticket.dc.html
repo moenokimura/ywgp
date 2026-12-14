@@ -113,22 +113,6 @@ a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,but
     </section>
       <section style="padding: 16px 20px 8px; border-top: 1.5px dashed #DFE4EE; display: flex; flex-direction: column; gap: 12px">
       <div style="display: flex; align-items: center; gap: 8px">
-        <svg width="20" height="20" style="flex-shrink: 0" viewBox="0 0 24 24" fill="none" stroke="#2F5BC6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1"></path><path d="M8.5 12l2.5 2.5L15.5 10"></path></svg>
-        <h2 style="margin: 0; font-size: 15px; font-weight: 700; flex: 1">アンケート</h2>
-        <span style="font-size: 13px; font-weight: 900; color: #2F5BC6">{{svDone}}<span style="font-size: 11px; font-weight: 700; color: #8A93A8"> / 3 回答済み</span></span>
-      </div>
-      <div style="display: flex; flex-direction: column; border-radius: 12px; background: #F3F5FA; overflow: hidden">
-        <sc-for list="{{svRows}}" as="r" hint-placeholder-count="3">
-        <a href="Survey.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-top: {{r.bt}}; color: #0F2350; text-decoration: none">
-          <span style="width: 22px; height: 22px; border-radius: 50%; background: {{r.dot}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><sc-if value="{{r.done}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span>
-          <span style="flex: 1; font-size: 14px; font-weight: 700">{{r.label}}</span>
-          <span style="font-size: 12px; font-weight: 700; color: {{r.stc}}">{{r.st}}</span>
-        </a>
-        </sc-for>
-      </div>
-    </section>
-      <section style="padding: 16px 20px 8px; border-top: 1.5px dashed #DFE4EE; display: flex; flex-direction: column; gap: 12px">
-      <div style="display: flex; align-items: center; gap: 8px">
         <svg width="20" height="20" style="flex-shrink: 0" viewBox="0 0 24 24" fill="#2F5BC6" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.1L9 8.6z"></path></svg>
         <h2 style="margin: 0; font-size: 15px; font-weight: 700; flex: 1">お昼の曲リクエスト</h2>
       </div>
