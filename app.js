@@ -74,13 +74,38 @@
   function fit(root) {
     const scr = root.firstElementChild; if (!scr) return;
     const W = 390, H = 844, vw = window.innerWidth, vh = Math.min(window.innerHeight, document.documentElement.clientHeight || 1e9, (window.visualViewport && window.visualViewport.height) || 1e9);
-    const s = Math.min(vw / W, 1.6);
-    const Hs = Math.ceil(vh / s);
+    // PC（横長で広い画面）: スマホ画面を縦いっぱいに収めて中央に置き、左に案内を出す
+    const desk = vw >= 900 && vw > vh * 1.15;
+    const s = desk ? Math.min((vh - 48) / H, 1.25) : Math.min(vw / W, 1.6);
+    const Hs = desk ? H : Math.ceil(vh / s);
     root.style.width = W + 'px';
     root.style.transformOrigin = '0 0';
     root.style.transform = 'scale(' + s + ')';
-    root.style.marginLeft = Math.max(0, (vw - W * s) / 2) + 'px';
+    const left = Math.max(0, (vw - W * s) / 2 + (desk && vw >= 1100 ? 150 : 0));
+    root.style.marginLeft = left + 'px';
+    root.style.marginTop = desk ? Math.max(0, (vh - H * s) / 2) + 'px' : '';
     scr.style.height = Hs + 'px';
+    scr.style.borderRadius = desk ? '30px' : '';
+    scr.style.boxShadow = desk ? '0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08)' : '';
+    document.documentElement.style.background = desk ? 'radial-gradient(120% 90% at 30% 20%, #1F3E94 0%, #0B1A45 55%, #050B1E 100%)' : '';
+    document.documentElement.style.minHeight = desk ? '100%' : '';
+    document.body.style.background = desk ? 'transparent' : '';
+    document.body.style.overflow = desk ? 'hidden' : '';
+    let dp = document.getElementById('ywp-desk');
+    if (desk && vw >= 1100) {
+      if (!dp) {
+        dp = document.createElement('div'); dp.id = 'ywp-desk';
+        dp.style.cssText = 'position:fixed;top:50%;transform:translateY(-50%);width:300px;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;display:flex;flex-direction:column;gap:14px;pointer-events:none;z-index:1';
+        dp.innerHTML = '<div style="font-family:\'YPoppins\',\'Poppins\',sans-serif;font-size:64px;font-weight:700;letter-spacing:.04em;line-height:1">YWP</div>'
+          + '<div style="font-size:13px;letter-spacing:.14em;color:#B9CBF3">YAMAMOTO-GUMI WARIISHI PLANT</div>'
+          + '<div style="width:44px;height:3px;border-radius:2px;background:#D9B25F"></div>'
+          + '<div style="font-size:20px;font-weight:700;line-height:1.5">上士別 試乗会アプリ</div>'
+          + '<div style="font-size:14px;line-height:1.8;color:#CFDBFA">スマホで開くと、もっと使いやすくなります。<br>ホーム画面に追加して使ってください。</div>';
+        document.body.appendChild(dp);
+      }
+      dp.style.display = 'flex';
+      dp.style.left = Math.max(24, left - 360) + 'px';
+    } else if (dp) dp.style.display = 'none';
     // home map: shrink the 600px map box on short screens so the card below stays visible
     const box = Array.from(scr.children).find((c) => /height:\s*(600|545)px/.test(c.getAttribute('style') || '') && /position:\s*relative/.test(c.getAttribute('style') || ''));
     const MB = box && box._mb ? box._mb : (box ? (box._mb = /height:\s*545px/.test(box.getAttribute('style')) ? 545 : 600) : 600);
