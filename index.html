@@ -261,7 +261,7 @@ componentDidMount() {
   try { sessionStorage.setItem('yFromOp', '1'); } catch (e) {}
   this.tick(); this._ci = setInterval(() => this.tick(), 10000);
   this._start = Date.now(); this._on = false;
-  const a = new Audio('img/opening-se-fade.mp4');
+  const a = new Audio('img/opening-se-disney.mp4');
   a.preload = 'auto'; a.setAttribute('playsinline', ''); a.volume = 0.9;
   this._a = a; try { a.load(); } catch (e) {}
   this._t = setTimeout(() => { this.stopSound(); if (this._go) this._go.click(); }, 10700);
