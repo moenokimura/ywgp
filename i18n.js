@@ -10,7 +10,7 @@
   function look(t) {
     var i = I(), m, r;
     if (D[t]) return D[t][i];
-    if ((m = t.match(/^YWGP (.+)$/))) { r = look(m[1]); return r == null ? null : 'YWGP ' + r; }
+    if ((m = t.match(/^YWP (.+)$/))) { r = look(m[1]); return r == null ? null : 'YWP ' + r; }
     if ((m = t.match(/^(\d+\/\d+)\(([日月火水木金土])\)\s*(.*)$/))) {
       var rest = m[3], rr = rest && JP.test(rest) ? look(rest) : rest;
       return m[1] + ' (' + W[m[2]][i] + ')' + (rest ? ' ' + (rr == null ? rest : rr) : '');
