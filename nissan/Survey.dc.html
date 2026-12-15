@@ -98,15 +98,15 @@ a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,but
 </div></div></sc-if>
 </div>
 </template>
-<script src="i18n.js?v=1e01fe35"></script>
-<script src="app.js?v=1e01fe35"></script>
+<script src="i18n.js?v=cb712f6e"></script>
+<script src="app.js?v=cb712f6e"></script>
 <script>
 
 class Component extends DCLogic {
 renderVals() {
-const S = {"SUV": ["SUV\nセッション", "Corolla Cross(AWD)", ["DL WINTER MAXX SJ8+", "MI X-Ice Snow+", "GY ICE NAVI SUV", "BS BLIZZAK ICE PEAK"]], "AS": ["オール\nシーズン", "Corolla TOURING Hybrid(AWD)", ["DL SYNCHRO WEATHER", "MI CROSSCLIMATE 3", "GY VECTOR 4SEASONS GEN3"]], "SL": ["スタッド\nレス", "Corolla TOURING Hybrid(AWD)", ["DL WINTER MAXX ICE Pro", "MI X-Ice Snow+", "GY Ice NAVI 8", "BS BLIZZAK WZ1"]]};
+const S = {"XT": ["X-TRAIL", "X-TRAIL e-4ORCE", ["MI CROSSCLIMATE 3", "BFG Trail-Terrain T/A+", "DL SYNCHRO WEATHER"]], "KC": ["KICKS\nCROSS", "KICKS e-4ORCE / COROLLA CROSS E-Four", ["MI CROSSCLIMATE 3（KICKS）", "YH iceGUARD 8（COROLLA CROSS）"]], "EL": ["ELGRAND", "ELGRAND e-4ORCE", ["MI X-ICE SNOW+", "BS BLIZZAK WZ-1"]], "RX": ["ROOX", "ROOX AWD（45%摩耗タイヤ）", ["MI X-ICE SNOW（45%摩耗）", "BS BLIZZAK WZ-1（45%摩耗）"]]};
 const st = this.state || {};
-const ses = st.ses || 'SUV';
+const ses = st.ses || 'XT';
 const tires = S[ses][2];
 const tire = st.tire && tires.includes(st.tire) ? st.tire : tires[0];
 const key = ses + tire;
@@ -121,7 +121,7 @@ submit: () => { if (st.sending) return; this.setState({ sending: ses }); setTime
 showDone: !!st.done,
 doneName: st.done ? S[st.done][0].replace('\n', '') : '',
 doneMsg: (() => { let d = {}; try { d = JSON.parse(localStorage.getItem('ymt-survey') || '{}') || {}; } catch (e) {} return Object.keys(S).every((k) => d[k]) ? 'すべてのセッション、おつかれさまでした' : '次のセッションもご安全に!'; })(),
-doneLeft: (() => { let d = {}; try { d = JSON.parse(localStorage.getItem('ymt-survey') || '{}') || {}; } catch (e) {} const left = Object.keys(S).filter((k) => !d[k]).length; return left ? '未回答 ' + left + ' / 3' : '3 / 3 回答済み'; })(),
+doneLeft: (() => { let d = {}; try { d = JSON.parse(localStorage.getItem('ymt-survey') || '{}') || {}; } catch (e) {} const left = Object.keys(S).filter((k) => !d[k]).length; return left ? '未回答 ' + left + ' / 4' : '4 / 4 回答済み'; })(),
 closeDone: () => this.setState({ done: null }),
 curDone: !!(st.sent === ses || ansd[ses]),
 cars: Object.keys(S).map((k) => ({ doneDisp: (ansd[k] || st.sent === k) ? 'block' : 'none', doneFg: k===ses ? '#CFEBDB' : '#2E8B57', label: S[k][0], on: k===ses ? 'true':'false', bg: k===ses?'#2F5BC6':'#FFFFFF', fg: k===ses?'#FFFFFF':'#0F2350', border: k===ses?'#2F5BC6':'#DCE1EB', pick: () => this.setState({ ses: k, tire: null }) })),
