@@ -165,8 +165,8 @@ a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,but
 </nav>
 </div>
 </template>
-<script src="i18n.js?v=a55430cf"></script>
-<script src="app.js?v=a55430cf"></script>
+<script src="i18n.js?v=1e01fe35"></script>
+<script src="app.js?v=1e01fe35"></script>
 <script>
 
 class Component extends DCLogic {
@@ -178,7 +178,7 @@ ymtSave(v) { try { localStorage.setItem('ymt-seat', JSON.stringify(v)); } catch 
 ymtSched(g) {
   // ※グループ別の時間割は仮。正式な時間割が届いたら、ここをグループごとに差し替える
   const base = [
-    { t: '7:15', title: '旭川ホテル発', sub: 'プレミアホテル-CABIN-旭川 ・ バス', bar: '#8A93A8', next: true },
+    { t: '7:15', title: 'ホテル発', sub: '士別inn翠月 ・ バス', bar: '#8A93A8', next: true },
     { t: '8:45', title: '会場着', sub: '山本組砕石工業 破石プラント', bar: '#8A93A8' },
     { t: '9:00', title: '開会式・オープニング', sub: 'ゲストハウス', bar: '#8A93A8' },
     { t: '9:10', title: '試乗 1本目 SUVセッション', sub: '第1コース-A ・ Corolla Cross(AWD)', bar: '#EF7B6B', ride: 1 },
