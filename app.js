@@ -206,7 +206,27 @@
     window.addEventListener('pageshow', (e) => { if (e.persisted) root.getAnimations().forEach((x) => x.cancel()); });
   }
 
+  // 公開期間の終了：<meta name="ywp-end" content="2027-02-05T23:59:59+09:00"> を過ぎたら終了画面だけを出す
+  function ended() {
+    const m = document.querySelector('meta[name="ywp-end"]');
+    const v = m && m.content;
+    if (!v) return false;
+    const t = Date.parse(v);
+    if (isNaN(t) || Date.now() <= t) return false;
+    try { Object.keys(localStorage).forEach((k) => { if (/^(ymt|ywp)-/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+    try { sessionStorage.clear(); } catch (e) {}
+    document.title = 'YWP';
+    document.body.innerHTML = '<div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;background:#050B1E;color:#fff;text-align:center;font-family:-apple-system,BlinkMacSystemFont,\'Hiragino Sans\',sans-serif">'
+      + '<div style="font-size:30px;font-weight:700;letter-spacing:.18em;margin-bottom:26px">YWP</div>'
+      + '<div style="width:40px;height:1px;background:#C9A24A;margin-bottom:26px"></div>'
+      + '<div style="font-size:17px;font-weight:600;margin-bottom:12px">公開は終了しました</div>'
+      + '<div style="font-size:13px;line-height:1.9;color:rgba(255,255,255,.72)">ご参加ありがとうございました</div>'
+      + '<div style="font-size:11px;line-height:1.8;color:rgba(255,255,255,.45);margin-top:22px">This app is no longer available.<br>Thank you for joining us.</div>'
+      + '</div>';
+    return true;
+  }
   function boot() {
+    if (ended()) return;
     const tpl = document.getElementById('dc-template');
     const root = document.getElementById('app');
     const Comp = window.Component || class extends window.DCLogic { renderVals() { return {}; } };
