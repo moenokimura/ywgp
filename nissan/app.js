@@ -157,9 +157,12 @@
           window._yFull = 1;
           intro.style.transition = 'transform 1.3s cubic-bezier(.45,0,.3,1)';
           intro.style.transform = 'scale(1)';
+          intro.style.outline = '';
         }, wait);
       }
       intro.style.boxShadow = k2 < 1 ? '0 0 0 600px #050B1E' : '';
+      // 縮めたときの縁のすき間から下の地図が白く透けるのを防ぐ（縁を1pxだけ紺で重ねる）
+      intro.style.outline = (k2 < 1 && !window._yFull) ? '3px solid #050B1E' : ''; intro.style.outlineOffset = '-1px';
       intro.style.overflow = 'hidden';
     }
   }
