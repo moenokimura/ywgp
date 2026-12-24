@@ -225,8 +225,16 @@
       + '</div>';
     return true;
   }
+  // 横スクロールのタブで、今いるページのタブが隠れていたら見える位置までずらす
+  function showTab() {
+    document.querySelectorAll('a[aria-current="page"]').forEach((a) => {
+      const p = a.parentElement; if (!p || p.scrollWidth <= p.clientWidth + 2) return;
+      const r = a.offsetLeft + a.offsetWidth + 16 - p.clientWidth; if (r > p.scrollLeft) p.scrollLeft = r;
+    });
+  }
   function boot() {
     if (ended()) return;
+    setTimeout(showTab, 400); setTimeout(showTab, 1200);
     const tpl = document.getElementById('dc-template');
     const root = document.getElementById('app');
     const Comp = window.Component || class extends window.DCLogic { renderVals() { return {}; } };
