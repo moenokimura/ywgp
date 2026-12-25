@@ -45,7 +45,7 @@ a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,but
 <main style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 16px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; background: transparent">
 <a href="Main.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 14px 0 10px; border-radius: 999px; background: #FFFFFF; color: #0F2350; font-size: 13px; font-weight: 700; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F2350" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>マップに戻る</a>
 <button onClick="{{open}}" aria-label="コース図を拡大" style="position: relative; padding: 0; border: 0; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 20px rgba(11,26,58,0.12); display: block; width: 100%">
-<img src="img/map-c2-ice.jpg" alt="第2コースのコース図" style="display: block; width: 100%; height: auto">
+<img src="img/map-c2-ice2.jpg" alt="第2コースのコース図" style="display: block; width: 100%; height: auto">
 <span style="position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; background: rgba(11,26,58,0.85); color: #FFFFFF; font-size: 12px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4M11 8v6M8 11h6"></path></svg>タップで拡大</span>
 </button>
 <div style="display: flex; gap: 10px"><div style="flex: 1; background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 700; color: #5A6680">1周</div><div style="font-size: 17px; font-weight: 700">1600m</div></div><div style="flex: 1; background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 700; color: #5A6680">開始</div><div style="font-size: 17px; font-weight: 900">{{startT}}</div></div></div>
@@ -69,7 +69,7 @@ a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,but
 </nav>
 <sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; background: #0E1B17; z-index: 20; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<img src="img/map-c2-ice.jpg" alt="第2コースのコース図(拡大)" class="c-lb">
+<img src="img/map-c2-ice2.jpg" alt="第2コースのコース図(拡大)" class="c-lb">
 <button onClick="{{close}}" aria-label="閉じる" style="position: absolute; right: 16px; top: 16px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 4px 14px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2350" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 <div class="c-lb-hint" style="position: absolute; left: 16px; bottom: 20px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.15); color: #FFFFFF; font-size: 12px; font-weight: 700">携帯を横にすると見やすいよ</div>
 </div>
