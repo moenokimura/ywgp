@@ -48,12 +48,12 @@ a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,but
 <img src="img/map-c2-ice.jpg" alt="第2コースのコース図" style="display: block; width: 100%; height: auto">
 <span style="position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; background: rgba(11,26,58,0.85); color: #FFFFFF; font-size: 12px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4M11 8v6M8 11h6"></path></svg>タップで拡大</span>
 </button>
-<div style="display: flex; gap: 10px"><div style="flex: 1; background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 700; color: #5A6680">1周</div><div style="font-size: 17px; font-weight: 700">1600m</div></div><div style="flex: 1; background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 700; color: #5A6680">開始</div><div style="font-size: 17px; font-weight: 900">10:50</div></div></div>
+<div style="display: flex; gap: 10px"><div style="flex: 1; background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 700; color: #5A6680">1周</div><div style="font-size: 17px; font-weight: 700">1600m</div></div><div style="flex: 1; background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 11px; font-weight: 700; color: #5A6680">開始</div><div style="font-size: 17px; font-weight: 900">{{startT}}</div></div></div>
 <section style="background: #FFFFFF; border-radius: 16px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; flex-direction: column; gap: 1px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">コースの特徴</h2></div><ul style="margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.8; color: #3A4766"><li>コース名:スノーフラット</li><li>直線のスラローム区間</li><li>50Rの定常円</li><li>パイロンのエリア</li></ul></section>
 <section style="background: #FFFFFF; border-radius: 16px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; flex-direction: column; gap: 1px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">このコースのセッション</h2></div>
 <div style="border: 1px solid #ECEFF5; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #2AA39F; padding: 3px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0">第2コース</span><span style="font-size: 14px; font-weight: 700">スタッドレス新商品<span style="display: inline-block; white-space: nowrap">乗り比べ</span></span></div>
-<div style="font-size: 12px; color: #3A4766">Corolla TOURING Hybrid(AWD)・205/55R16</div><div style="font-size: 12px; font-weight: 700; color: #5A6680">A 10:50 ・ B 9:10 ・ C 10:00</div>
+<div style="font-size: 12px; color: #3A4766">Corolla TOURING Hybrid(AWD)・205/55R16</div><div style="font-size: 12px; font-weight: 700; color: #2F5BC6">{{tSL}}</div>
 <ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.75; color: #0F2350"><li>DL WINTER MAXX ICE Pro</li><li>MI X-Ice Snow+</li><li>GY Ice NAVI 8</li><li>BS BLIZZAK WZ1</li></ul>
 </div>
 </section>
@@ -83,7 +83,13 @@ a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,but
 class Component extends DCLogic {
 renderVals() {
 const o = !!(this.state && this.state.o);
-return { isOpen: o, open: () => this.setState({ o: true }), close: () => this.setState({ o: false }) };
+// マイチケットで登録したグループに合わせて時間を出す（未登録ならA〜C全部）
+let g = ''; try { const s = JSON.parse(localStorage.getItem('ymt-seat') || 'null'); if (s && /^[ABC]$/.test(s.g)) g = s.g; } catch (e) {}
+const R = { SUV: { A: '9:10', B: '10:00', C: '10:50' }, AS: { A: '10:00', B: '10:50', C: '9:10' }, SL: { A: '10:50', B: '9:10', C: '10:00' } };
+const line = (k) => g ? g + 'グループ ' + R[k][g] + '〜' : 'A ' + R[k].A + ' ・ B ' + R[k].B + ' ・ C ' + R[k].C;
+const mn = (t) => { const p = t.split(':'); return +p[0] * 60 + +p[1]; };
+const start = g ? ['SL'].map((k) => R[k][g]).sort((a, b) => mn(a) - mn(b))[0] : 'グループ別';
+return { isOpen: o, open: () => this.setState({ o: true }), close: () => this.setState({ o: false }), tSUV: line('SUV'), tAS: line('AS'), tSL: line('SL'), startT: start };
 }
 }
 
