@@ -88,7 +88,8 @@ a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,but
         <button aria-label="ゲストハウス" style="width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg></button>
         <a href="Food.dc.html" aria-label="フード(ゲストハウス)" class="yb-blink yb-gold" style="position: relative; width: 28px; height: 28px; border-radius: 50%; background: #D9A23C; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10"></path><path d="M17 21V3c-2 1-3 4-3 7v3h3"></path></svg></a>
         <a href="Ticket.dc.html#sup" class="gh-sup yb-blink yb-pink" aria-label="カイロ・衛生用品・充電器" style="position: relative; width: 28px; height: 28px; border-radius: 50%; background: #E0566B; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 3v-1h4v1"/><path d="M12.5 8l-2 4h3l-2 4"/></svg></a>
-        <button aria-label="トイレ" style="width: 28px; height: 28px; border: 0; border-radius: 50%; background: #FFFFFF; font-size: 10px; font-weight: 700; color: #2A4FB0; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2A4FB0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="4.5" r="1.8"></circle><circle cx="17" cy="4.5" r="1.8"></circle><path d="M5 9h4l-.5 6H8v6M6 15v6M15.5 9h3l1.5 7h-2v5M16 16v5"></path></svg></button>
+        <button aria-label="トイレ" data-fac="wc" style="width: 28px; height: 28px; border: 0; border-radius: 50%; background: #FFFFFF; font-size: 10px; font-weight: 700; color: #2A4FB0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2A4FB0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="4.5" r="1.8"></circle><circle cx="17" cy="4.5" r="1.8"></circle><path d="M5 9h4l-.5 6H8v6M6 15v6M15.5 9h3l1.5 7h-2v5M16 16v5"></path></svg></button>
+        <button aria-label="喫煙所" data-fac="smoke" style="width: 28px; height: 28px; border: 0; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2A4FB0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="14" width="15" height="4" rx="1"></rect><path d="M14 14v4"></path><path d="M20.5 14v4"></path><path d="M18 4c0 2 2 2 2 4s-2 2-2 4"></path><path d="M21.5 5c0 1.5 1 1.8 1 3"></path></svg></button>
       </div>
       
     </div>
@@ -264,5 +265,29 @@ renderVals() {
 }
 
 if (typeof Component !== 'undefined') window.Component = Component;
+</script>
+<script>
+/* トイレ・喫煙所：タップで案内を出す */
+(function () {
+  var INFO = {
+    wc: { t: 'トイレ', b: 'ゲストハウスにあります。', svg: '<circle cx="7" cy="4.5" r="1.8"></circle><circle cx="17" cy="4.5" r="1.8"></circle><path d="M5 9h4l-.5 6H8v6M6 15v6M15.5 9h3l1.5 7h-2v5M16 16v5"></path>' },
+    smoke: { t: '喫煙所', b: '場所は当日スタッフがご案内します。', svg: '<rect x="2.5" y="14" width="15" height="4" rx="1"></rect><path d="M14 14v4"></path><path d="M20.5 14v4"></path><path d="M18 4c0 2 2 2 2 4s-2 2-2 4"></path><path d="M21.5 5c0 1.5 1 1.8 1 3"></path>' }
+  };
+  function close() { var o = document.getElementById('ywp-fac'); if (o) o.remove(); }
+  function open(k) {
+    var d = INFO[k]; if (!d) return; close();
+    var o = document.createElement('div'); o.id = 'ywp-fac';
+    o.setAttribute('style', 'position:fixed;inset:0;z-index:9999;background:rgba(11,26,58,.45);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif');
+    o.innerHTML = '<div role="dialog" aria-modal="true" style="width:min(300px,86vw);background:#FFFFFF;border-radius:18px;padding:22px 20px 18px;box-sizing:border-box;box-shadow:0 12px 32px rgba(11,26,58,.3);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#0F2350">'
+      + '<div style="width:52px;height:52px;border-radius:50%;background:#EAF1FF;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2A4FB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d.svg + '</svg></div>'
+      + '<div style="font-size:18px;font-weight:800"></div><div style="font-size:14px;line-height:1.7;color:#3A4766"></div>'
+      + '<button type="button" style="margin-top:6px;width:100%;height:44px;border:0;border-radius:12px;background:#2F5BC6;color:#FFFFFF;font-size:15px;font-weight:700;cursor:pointer">閉じる</button></div>';
+    var box = o.firstChild; box.children[1].textContent = d.t; box.children[2].textContent = d.b;
+    o.addEventListener('click', function (e) { if (e.target === o || e.target.tagName === 'BUTTON') close(); });
+    document.body.appendChild(o);
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-fac]'); if (b) { e.preventDefault(); open(b.getAttribute('data-fac')); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
 </script>
 </body></html>
