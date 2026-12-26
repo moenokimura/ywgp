@@ -66,7 +66,7 @@ a,button{transition:scale .16s cubic-bezier(.2,.8,.2,1),filter .16s}a:active,but
 <div style="display: flex; align-items: stretch; gap: 12px; padding: 12px; border-radius: 12px; background: {{r.bg}}">
 <div style="width: 44px; flex-shrink: 0; font-size: 14px; font-weight: 900; padding-top: 1px">{{r.t}}</div>
 <div style="width: 4px; border-radius: 2px; background: {{r.bar}}; flex-shrink: 0"></div>
-<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><div style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700">{{r.title}}<sc-if value="{{r.next}}"><span style="font-size: 10px; font-weight: 700; color: #0F2350; background: #E8C878; padding: 2px 7px; border-radius: 999px">次</span></sc-if></div><div style="font-size: 12px; color: #5A6680">{{r.sub}}</div></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><div style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700">{{r.title}}<sc-if value="{{r.next}}"><span style="font-size: 10px; font-weight: 700; color: #0F2350; background: #E8C878; padding: 2px 7px; border-radius: 999px">次</span></sc-if></div><div style="font-size: 12px; color: #5A6680">{{r.sub}}</div><sc-if value="{{r.ride}}"><a href="{{r.href}}" style="align-self: flex-end; margin-top: 4px; display: inline-flex; align-items: center; gap: 2px; padding: 4px 8px 4px 11px; border-radius: 999px; background: #EEF2FB; color: #2A4FB0; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap">詳しく<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></sc-if></div>
 </div>
 </sc-for>
 </section>
@@ -132,7 +132,7 @@ renderVals() {
     has: !!seat, ask: !seat,
     code: seat ? seat.g + seat.n : '?', who: seat ? seat.g + seat.n + 'さんの' : 'あなたの',
     gsize: seat && this.ymtSize()[seat.g] ? '・' + this.ymtSize()[seat.g] + '名' : '', g: seat ? seat.g : '', gname: seat ? G[seat.g].name : '', col: seat ? G[seat.g].col : '#A3AEC6', fgc: seat ? G[seat.g].fg : '#FFFFFF',
-    rows: rows.map((r) => Object.assign({}, r, { bg: r.next ? '#FBF6EA' : '#FFFFFF', next: !!r.next }))
+    rows: rows.map((r) => Object.assign({}, r, { bg: r.next ? '#FBF6EA' : '#FFFFFF', next: !!r.next, ride: !!r.ride, href: r.ride === 2 ? 'Course2.dc.html' : 'Course1.dc.html' }))
   };
 }
 }
