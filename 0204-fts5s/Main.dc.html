@@ -269,24 +269,51 @@ renderVals() {
 if (typeof Component !== 'undefined') window.Component = Component;
 </script>
 <script>
-/* トイレ・喫煙所：タップで案内を出す */
+/* トイレ・喫煙所：タップで場所の地図を出す */
 (function () {
-  var INFO = {
-    wc: { t: 'トイレ', b: 'ゲストハウスにあります。', svg: '<circle cx="7" cy="4.5" r="1.8"></circle><circle cx="17" cy="4.5" r="1.8"></circle><path d="M5 9h4l-.5 6H8v6M6 15v6M15.5 9h3l1.5 7h-2v5M16 16v5"></path>' },
-    smoke: { t: '喫煙所', b: '場所は当日スタッフがご案内します。', svg: '<rect x="2.5" y="14" width="15" height="4" rx="1"></rect><path d="M14 14v4"></path><path d="M20.5 14v4"></path><path d="M18 4c0 2 2 2 2 4s-2 2-2 4"></path><path d="M21.5 5c0 1.5 1 1.8 1 3"></path>' }
+  var IMG = '../img/facility-map.jpg', IW = 1328, IH = 826;
+  var P = {
+    bus:   { t: 'バス待機場所', c: '#8A93A8', r: [940, 228, 1320, 332], poly: '782,152 972,124 994,216 800,258', ln: [965, 196, 1004, 246] },
+    gh:    { t: 'ゲストハウス', c: '#2F5BC6', r: [716, 566, 1084, 668], poly: '452,553 838,440 860,530 480,648', ln: [735, 527, 790, 588] },
+    bbq:   { t: 'BBQテント', c: '#D9A23C', r: [402, 648, 710, 750], poly: '352,610 392,574 454,628 410,678', ln: [405, 618, 462, 664] },
+    smoke: { t: '喫煙所', c: '#2BA39A', r: [198, 678, 414, 766], poly: '198,614 232,588 266,628 230,660', ln: [215, 634, 268, 694] },
+    wc:    { t: 'トイレ', c: '#E0566B', r: [14, 716, 214, 804], poly: '116,640 176,604 208,652 150,698', ln: [158, 650, 128, 730] }
   };
+  var INFO = {
+    wc: { t: 'トイレ', b: 'ゲストハウスを出て左へ。BBQテントと喫煙所の先にあります。' },
+    smoke: { t: '喫煙所', b: 'ゲストハウスを出て左へ。BBQテントの先、トイレのとなりにあります。' }
+  };
+  var CSS = '@keyframes ywpFacP{0%,100%{opacity:1}50%{opacity:.35}}@keyframes ywpFacR{0%{box-shadow:0 0 0 0 var(--fc)}100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}'
+    + '#ywp-fac .fp{position:absolute;box-sizing:border-box;border-radius:999px;background:#FFFFFF;border:2px solid var(--fc);display:flex;align-items:center;justify-content:center;gap:.35em;color:#0F2350;font-weight:800;white-space:nowrap;box-shadow:0 2px 6px rgba(11,26,58,.25);letter-spacing:.02em}'
+    + '#ywp-fac .fp i{width:.62em;height:.62em;border-radius:50%;background:var(--fc);flex-shrink:0}'
+    + '#ywp-fac .fp.on{background:var(--fc);color:#FFFFFF;border-color:#FFFFFF;animation:ywpFacR 1.6s ease-out infinite;z-index:2}'
+    + '#ywp-fac .fp.on i{background:#FFFFFF}#ywp-fac .fpoly.on{animation:ywpFacP 1.6s ease-in-out infinite}'
+    + '@media (prefers-reduced-motion:reduce){#ywp-fac .fp.on,#ywp-fac .fpoly.on{animation:none}}';
   function close() { var o = document.getElementById('ywp-fac'); if (o) o.remove(); }
   function open(k) {
     var d = INFO[k]; if (!d) return; close();
     var o = document.createElement('div'); o.id = 'ywp-fac';
-    o.setAttribute('style', 'position:fixed;inset:0;z-index:9999;background:rgba(11,26,58,.45);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif');
-    o.innerHTML = '<div role="dialog" aria-modal="true" style="width:min(300px,86vw);background:#FFFFFF;border-radius:18px;padding:22px 20px 18px;box-sizing:border-box;box-shadow:0 12px 32px rgba(11,26,58,.3);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#0F2350">'
-      + '<div style="width:52px;height:52px;border-radius:50%;background:#EAF1FF;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2A4FB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d.svg + '</svg></div>'
-      + '<div style="font-size:18px;font-weight:800"></div><div style="font-size:14px;line-height:1.7;color:#3A4766"></div>'
-      + '<button type="button" style="margin-top:6px;width:100%;height:44px;border:0;border-radius:12px;background:#2F5BC6;color:#FFFFFF;font-size:15px;font-weight:700;cursor:pointer">閉じる</button></div>';
-    var box = o.firstChild; box.children[1].textContent = d.t; box.children[2].textContent = d.b;
+    o.setAttribute('style', 'position:fixed;inset:0;z-index:9999;background:rgba(11,26,58,.5);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif');
+    var svg = '<svg viewBox="0 0 ' + IW + ' ' + IH + '" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">';
+    Object.keys(P).forEach(function (id) { var p = P[id], on = id === k;
+      svg += '<polygon class="fpoly' + (on ? ' on' : '') + '" points="' + p.poly + '" fill="' + p.c + '" fill-opacity="' + (on ? .28 : .12) + '" stroke="#FFFFFF" stroke-width="' + (on ? 12 : 8) + '" stroke-linejoin="round"></polygon>'
+        + '<polygon class="fpoly' + (on ? ' on' : '') + '" points="' + p.poly + '" fill="none" stroke="' + p.c + '" stroke-width="' + (on ? 6 : 4) + '" stroke-linejoin="round"></polygon>'
+        + '<line x1="' + p.ln[0] + '" y1="' + p.ln[1] + '" x2="' + p.ln[2] + '" y2="' + p.ln[3] + '" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"></line>'
+        + '<line x1="' + p.ln[0] + '" y1="' + p.ln[1] + '" x2="' + p.ln[2] + '" y2="' + p.ln[3] + '" stroke="' + p.c + '" stroke-width="4" stroke-linecap="round"></line>'
+        + '<circle cx="' + p.ln[0] + '" cy="' + p.ln[1] + '" r="9" fill="#FFFFFF" stroke="' + p.c + '" stroke-width="5"></circle>'; });
+    svg += '</svg>';
+    var pills = Object.keys(P).map(function (id) { var p = P[id], r = p.r;
+      return '<div class="fp' + (id === k ? ' on' : '') + '" style="--fc:' + p.c + ';left:' + (r[0] / IW * 100) + '%;top:' + (r[1] / IH * 100) + '%;width:' + ((r[2] - r[0]) / IW * 100) + '%;height:' + ((r[3] - r[1]) / IH * 100) + '%"><i></i><span>' + p.t + '</span></div>'; }).join('');
+    o.innerHTML = '<style>' + CSS + '</style><div role="dialog" aria-modal="true" style="width:min(380px,100%);background:#FFFFFF;border-radius:20px;padding:14px 14px 16px;box-sizing:border-box;box-shadow:0 14px 36px rgba(11,26,58,.35);display:flex;flex-direction:column;gap:12px;color:#0F2350">'
+      + '<div style="display:flex;align-items:center;gap:10px;padding:2px 4px 0"><span class="fdot" style="width:12px;height:12px;border-radius:50%;flex-shrink:0"></span><div class="ftt" style="font-size:19px;font-weight:800"></div></div>'
+      + '<div class="fmap" style="position:relative;width:100%;aspect-ratio:' + IW + ' / ' + IH + ';border-radius:14px;overflow:hidden;background:#E8EDF2 url(' + IMG + ') center / cover no-repeat">' + svg + pills + '</div>'
+      + '<div class="fbd" style="font-size:14px;line-height:1.7;color:#3A4766;padding:0 4px"></div>'
+      + '<button type="button" style="width:100%;height:46px;border:0;border-radius:12px;background:#2F5BC6;color:#FFFFFF;font-size:15px;font-weight:700;cursor:pointer">閉じる</button></div>';
+    var box = o.querySelector('[role=dialog]');
+    box.querySelector('.ftt').textContent = d.t; box.querySelector('.fbd').textContent = d.b; box.querySelector('.fdot').style.background = P[k].c;
     o.addEventListener('click', function (e) { if (e.target === o || e.target.tagName === 'BUTTON') close(); });
     document.body.appendChild(o);
+    var m = box.querySelector('.fmap'); m.style.fontSize = (m.clientWidth * 0.03) + 'px';
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-fac]'); if (b) { e.preventDefault(); open(b.getAttribute('data-fac')); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
